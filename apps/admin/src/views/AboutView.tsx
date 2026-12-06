@@ -112,7 +112,7 @@ export const AboutView: React.FC = () => {
 
       {/* Live Preview Panel if Toggled */}
       {showPreview && (
-        <div className="p-6 sm:p-8 rounded-3xl bg-space-900 border border-purple-500/40 shadow-glow-card space-y-4">
+        <div className="p-6 sm:p-8 rounded-3xl bg-space-900 border border-purple-500/40 space-y-4">
           <div className="flex items-center gap-2 text-xs font-mono text-purple-300 font-bold uppercase tracking-wider">
             <Sparkles className="w-4 h-4 text-purple-400" />
             <span>Public Website Preview</span>
@@ -337,7 +337,7 @@ export const AboutView: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-cyber font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-glow-purple transition-all disabled:opacity-60"
+            className="px-6 py-2.5 rounded-xl bg-[#8792FF] hover:bg-[#727FF5] text-[#0B0D10] font-semibold font-semibold text-xs flex items-center gap-2 transition-all disabled:opacity-60"
           >
             {saving ? (
               <>

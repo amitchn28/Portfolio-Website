@@ -1,25 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useTheme } from '../context/ThemeContext';
+import { ArrowRight, FileText, Mail, Github, Linkedin, MapPin } from 'lucide-react';
 import { getAssetUrl } from '../utils/assetUrl';
-import { portfolioApi } from '../services/api';
-import { 
-  ArrowRight, 
-  FileText, 
-  Mail, 
-  Github, 
-  Linkedin, 
-  Sparkles,
-  ChevronDown
-} from 'lucide-react';
 
 interface HeroProps {
   profileData?: any;
   onOpenResume?: () => void;
+  socialsList?: any[];
 }
 
-export const Hero: React.FC<HeroProps> = ({ profileData }) => {
-  const { theme } = useTheme();
+export const Hero: React.FC<HeroProps> = ({ profileData, onOpenResume, socialsList }) => {
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -27,169 +17,152 @@ export const Hero: React.FC<HeroProps> = ({ profileData }) => {
 
   const rawAvatar = profileData?.avatarUrl;
   const avatarUrl = getAssetUrl(rawAvatar) || '/avatar.webp';
+  const name = profileData?.name || 'Amit Chauhan';
+  const headline = profileData?.headline || 'Software Engineer & AI Developer';
+  const location = profileData?.location || 'Mumbai, India';
+
+  const statusText = (profileData?.currentStatus || 'Computer Engineering • Software Development')
+    .replace(/\s*[•\-–—/|]?\s*fourth\s*year/gi, '')
+    .trim() || 'CS Student • Software Development';
+
+  const linkedinUrl =
+    socialsList?.find((s) => s.platform?.toLowerCase() === 'linkedin')?.url ||
+    'https://www.linkedin.com/in/amit-chauhan-613833329';
+  const githubUrl =
+    socialsList?.find((s) => s.platform?.toLowerCase() === 'github')?.url ||
+    'https://github.com/amitchn28';
+
+  const availabilityLabel =
+    profileData?.availability === 'AVAILABLE_INTERNSHIPS'
+      ? 'Available for internships'
+      : profileData?.availability === 'BUSY_RESEARCH'
+      ? 'Focused on research'
+      : 'Open to opportunities';
 
   return (
-    <section id="home" className="relative min-h-[92vh] flex items-center justify-center pt-20 sm:pt-24 pb-20 sm:pb-16 px-4 sm:px-6 scroll-mt-28">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-cyan-600/10 rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute top-1/3 left-1/3 w-[300px] h-[300px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />
-
-      <div className="max-w-4xl mx-auto text-center space-y-7 z-10">
-        {/* Avatar Circle with Photo Support */}
+    <section
+      id="home"
+      className="pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-12 max-w-[1240px] mx-auto scroll-mt-24"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        {/* Left Editorial Column */}
         <motion.div
-          initial={{ scale: 0.85, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="flex justify-center"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7 space-y-6"
         >
-          <div className="relative group">
-            {/* Pulsing Luminous Dynamic Theme Ring */}
-            <div className={`absolute -inset-1.5 bg-gradient-to-r ${theme.cardTopLine} rounded-full blur-md opacity-85 group-hover:opacity-100 transition duration-500 animate-pulse-slow`}></div>
-            
-            {/* Avatar Container */}
-            <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-2 border-white/20 bg-space-900 shadow-2xl flex items-center justify-center">
+          {/* Eyebrow Label */}
+          <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)]" aria-hidden="true" />
+            <span className="font-tech uppercase tracking-wider font-medium text-[11px] sm:text-xs">
+              {statusText}
+            </span>
+          </div>
+
+          {/* Primary Display Title */}
+          <div className="space-y-3">
+            <h1 className="font-heading text-[42px] sm:text-[56px] lg:text-[68px] font-bold tracking-[-0.03em] leading-[1.05] text-[var(--color-text)]">
+              {name}
+            </h1>
+            <p className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.01em] text-[var(--color-accent)]">
+              {headline}
+            </p>
+          </div>
+
+          {/* Concise Value Statement */}
+          <p className="text-base sm:text-lg text-[var(--color-text-muted)] max-w-xl leading-[1.65]">
+            Building intelligent systems, scalable full-stack web applications, and applied hybrid AI research with clarity and engineering precision.
+          </p>
+
+          {/* Primary & Secondary CTAs */}
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => scrollTo('projects')}
+              className="group px-5 py-2.5 rounded-[var(--radius-sm)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-ink)] text-sm font-medium inline-flex items-center gap-2 transition-colors duration-150"
+            >
+              <span>Explore Projects</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-150" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenResume?.()}
+              className="px-5 py-2.5 rounded-[var(--radius-sm)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-muted)] text-[var(--color-text)] border border-[var(--color-border)] text-sm font-medium inline-flex items-center gap-2 transition-colors duration-150"
+            >
+              <FileText className="w-4 h-4 text-[var(--color-text-muted)]" />
+              <span>View Resume</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollTo('contact')}
+              className="px-4 py-2.5 rounded-[var(--radius-sm)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]/60 text-sm font-medium inline-flex items-center gap-2 transition-colors duration-150"
+            >
+              <Mail className="w-4 h-4" />
+              <span>Contact Me</span>
+            </button>
+          </div>
+
+          {/* Subtle Metadata & Verified Links */}
+          <div className="pt-4 border-t border-[var(--color-border)] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-[13px] text-[var(--color-text-muted)]">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5" />
+              <span>{location}</span>
+            </span>
+
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[var(--color-text)] transition-colors"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[var(--color-text)] transition-colors"
+            >
+              <Linkedin className="w-3.5 h-3.5" />
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Right Portrait Frame */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 flex justify-center lg:justify-end"
+        >
+          <div className="w-full max-w-[340px] sm:max-w-[380px] surface-card p-3 rounded-[var(--radius-lg)]">
+            <div className="aspect-[4/4.2] w-full rounded-[calc(var(--radius-lg)-8px)] overflow-hidden bg-[var(--color-surface-muted)] border border-[var(--color-border)]">
               <img
                 src={avatarUrl}
-                alt={profileData?.name || 'Amit Chauhan'}
+                alt={`${name} portrait`}
                 onError={(e) => {
                   (e.currentTarget as HTMLImageElement).src = '/avatar.webp';
                 }}
-                className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-cover"
               />
             </div>
 
-            {/* Online status indicator */}
-            <div className="absolute bottom-1 right-1 w-5 h-5 bg-space-950 rounded-full p-0.5 border border-white/20">
-              <div className="w-full h-full bg-emerald-400 rounded-full animate-ping"></div>
+            <div className="pt-3 pb-1 px-1.5 flex items-center justify-between gap-2 text-xs">
+              <span className="font-tech text-[var(--color-text-muted)] uppercase tracking-wider text-[11px]">
+                {availabilityLabel}
+              </span>
+              <span className="font-tech text-[var(--color-accent)] font-medium text-[11px]">
+                B.E. Computer Eng.
+              </span>
             </div>
           </div>
         </motion.div>
-
-        {/* Academic Status Badge (CS Student, Dynamic Theme) */}
-        <motion.div
-          initial={{ y: 15, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full ${theme.badgeBg} border ${theme.badgeBorder} text-xs ${theme.badgeText} backdrop-blur-md shadow-sm`}
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span className="font-tech text-xs tracking-wider uppercase font-semibold">
-            {(profileData?.currentStatus || 'CS STUDENT')
-              .replace(/\s*[•&bull;\-–—/|]?\s*fourth\s*year/gi, '')
-              .replace(/fourth\s*year/gi, '')
-              .trim() || 'CS STUDENT'}
-          </span>
-        </motion.div>
-
-        {/* Stylized Modern Name & Title (Refined, Non-Bulky, Tasteful) */}
-        <motion.div
-          initial={{ y: 15, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="space-y-3"
-        >
-          <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-mono text-slate-400 tracking-wider">
-            <span>Hello World, I'm</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-heading tracking-tight text-white">
-            Amit <span className={`bg-clip-text text-transparent bg-gradient-to-r ${theme.primaryGradient}`}>Chauhan</span>
-          </h1>
-
-          <div className="inline-block pt-1">
-            <span className={`font-tech text-xs sm:text-sm ${theme.headerAccent} tracking-wider font-semibold`}>
-              SOFTWARE ENGINEER &bull; AI DEVELOPER
-            </span>
-          </div>
-        </motion.div>
-
-        {/* Professional Description */}
-        <motion.p
-          initial={{ y: 15, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed font-sans"
-        >
-          Building intelligent systems, scalable full-stack web applications, and hybrid AI solutions.
-        </motion.p>
-
-        {/* Action Buttons */}
-        <motion.div
-          initial={{ y: 15, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2"
-        >
-          <button
-            onClick={() => scrollTo('projects')}
-            className={`group px-6 py-2.5 rounded-full bg-gradient-to-r ${theme.accentGradient} text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200`}
-          >
-            <span>View My Projects</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
-
-          <a
-            href={profileData?.resumeUrl || '/Amit_Chauhan_Resume.pdf'}
-            download="Amit_Chauhan_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => portfolioApi.recordEvent('RESUME_DOWNLOAD', '/resume')}
-            className="px-6 py-2.5 rounded-full bg-space-900 hover:bg-space-850 text-slate-200 hover:text-white font-medium text-xs sm:text-sm flex items-center gap-2 border border-slate-700/80 hover:border-cyan-500/50 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
-          >
-            <FileText className="w-4 h-4 text-cyan-400" />
-            <span>Download Resume</span>
-          </a>
-
-          <button
-            onClick={() => scrollTo('contact')}
-            className="px-6 py-2.5 rounded-full bg-space-900/60 hover:bg-cyan-950/40 text-slate-300 hover:text-cyan-300 font-medium text-xs sm:text-sm flex items-center gap-2 border border-cyan-500/20 hover:border-cyan-500/40 transition-all duration-200"
-          >
-            <Mail className="w-4 h-4 text-cyan-400" />
-            <span>Contact Me</span>
-          </button>
-        </motion.div>
-
-        {/* Refined Symmetrical Social Connect Capsule (Clean & Even) */}
-        <motion.div
-          initial={{ y: 15, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex items-center justify-center pt-3"
-        >
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-space-900/90 border border-slate-800 backdrop-blur-md shadow-sm">
-            <span className="font-tech text-xs text-slate-400 font-semibold tracking-wider">
-              CONNECT:
-            </span>
-            <a
-              href="https://www.linkedin.com/in/amit-chauhan-613833329"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-space-950 border border-slate-800 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 transition-all group"
-            >
-              <Linkedin className="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform" />
-              <span className="font-mono text-xs">LinkedIn</span>
-            </a>
-            <a
-              href="https://github.com/amitchn28"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-space-950 border border-slate-800 hover:border-emerald-400 text-slate-300 hover:text-emerald-300 transition-all group"
-            >
-              <Github className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform" />
-              <span className="font-mono text-xs">GitHub</span>
-            </a>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Down indicator */}
-      <div 
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 text-slate-600 hover:text-cyan-400 transition-colors animate-bounce cursor-pointer p-2" 
-        onClick={() => scrollTo('about')}
-      >
-        <ChevronDown className="w-5 h-5" />
       </div>
     </section>
   );

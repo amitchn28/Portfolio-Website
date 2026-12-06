@@ -30,14 +30,14 @@ const AdminApp: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#07090e] flex flex-col items-center justify-center text-slate-300">
-        <div className="relative mb-4">
-          <div className="w-16 h-16 rounded-2xl bg-purple-600/20 border border-purple-500/40 flex items-center justify-center animate-pulse">
-            <Loader2 className="w-8 h-8 text-purple-400 animate-spin" />
+      <div className="min-h-screen bg-[#0B0D10] flex flex-col items-center justify-center text-[#A1AAB5]">
+        <div className="mb-4">
+          <div className="w-12 h-12 rounded-xl bg-[#13171D] border border-[#29313B] flex items-center justify-center">
+            <Loader2 className="w-6 h-6 text-[#8792FF] animate-spin" />
           </div>
         </div>
-        <div className="text-sm font-semibold tracking-wide text-white">Amit Chauhan CMS</div>
-        <div className="text-xs text-slate-500 font-mono mt-1">Verifying encrypted admin session...</div>
+        <div className="text-sm font-semibold tracking-tight text-[#F3F5F7]">Amit Chauhan CMS</div>
+        <div className="text-xs text-[#A1AAB5] font-mono mt-1">Verifying admin session...</div>
       </div>
     );
   }

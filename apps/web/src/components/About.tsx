@@ -1,12 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useTheme } from '../context/ThemeContext';
-import { 
-  GraduationCap, 
-  Code2, 
-  Cpu, 
-  Building
-} from 'lucide-react';
+import { GraduationCap, Code2, Cpu, Building } from 'lucide-react';
 
 interface AboutProps {
   profileData?: any;
@@ -29,7 +23,6 @@ const DEFAULT_HIGHLIGHTS: AboutHighlights = {
 };
 
 export const About: React.FC<AboutProps> = ({ profileData }) => {
-  const { theme } = useTheme();
   const bio = profileData?.fullBio;
   const rawRoles = profileData?.shortBio;
   const rawTagline = profileData?.tagline;
@@ -64,10 +57,8 @@ export const About: React.FC<AboutProps> = ({ profileData }) => {
     return 'Computer Science';
   }, [rawTagline]);
 
-  // Extract roles from admin-configured shortBio (comma/slash/bullet separated)
   const rolesList: string[] = React.useMemo(() => {
     if (typeof rawRoles === 'string' && rawRoles.trim().length > 0) {
-      // If it's a long paragraph without commas (legacy bio), fallback to defaults
       const items = rawRoles.split(/[,•|/]/).map((r) => r.trim()).filter(Boolean);
       if (items.length > 0 && !(items.length === 1 && items[0].length > 40)) {
         return items.map((item) => item.toUpperCase());
@@ -78,170 +69,153 @@ export const About: React.FC<AboutProps> = ({ profileData }) => {
 
   const [roleIndex, setRoleIndex] = useState(0);
 
-  // Smoothly rotate between configured roles
   useEffect(() => {
     if (rolesList.length <= 1) return;
-    const timer = setInterval(() => {
+    const interval = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % rolesList.length);
     }, 2800);
-    return () => clearInterval(timer);
+    return () => clearInterval(interval);
   }, [rolesList.length]);
 
-  const safeIndex = roleIndex % rolesList.length;
+  const safeIndex = roleIndex % Math.max(rolesList.length, 1);
+
+  const highlightItems = [
+    { label: 'Degree', value: highlights.degree, icon: GraduationCap },
+    { label: 'College', value: highlights.college, icon: Building },
+    { label: 'Major Domain', value: highlights.majorDomain, icon: Code2 },
+    { label: 'Specialization', value: highlights.specialization, icon: Cpu },
+  ];
 
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto relative scroll-mt-28">
-      {/* Section Header */}
+    <section
+      id="about"
+      className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 max-w-[1240px] mx-auto border-t border-[var(--color-border)] scroll-mt-20"
+    >
+      {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-10"
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.35 }}
+        className="max-w-2xl space-y-3 mb-12"
       >
-        <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full ${theme.badgeBg} border ${theme.badgeBorder} mb-3`}>
-          <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
-          <span className={`font-tech text-xs font-semibold ${theme.badgeText} tracking-wider uppercase`}>
-            ABOUT // PROFILE
-          </span>
-        </div>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-heading tracking-tight">
-          About Me — <span className={`bg-clip-text text-transparent bg-gradient-to-r ${theme.primaryGradient}`}>Behind The Code</span>
+        <p className="font-tech text-xs font-medium uppercase tracking-widest text-[var(--color-accent)]">
+          About Me
+        </p>
+        <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.025em] leading-[1.12] text-[var(--color-text)]">
+          Engineering Mindset &amp; Focus
         </h2>
-        <div className={`h-0.5 w-16 bg-gradient-to-r ${theme.cardTopLine} rounded-full mx-auto mt-3`}></div>
       </motion.div>
 
-      {/* Main About Card with Glowing Border Line */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
-        className={`relative rounded-3xl p-8 sm:p-12 bg-space-900/90 border border-slate-800/80 ${theme.cardGlow} overflow-hidden`}
-      >
-        {/* Top Glowing Border Line */}
-        <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${theme.cardTopLine}`}></div>
+      <div className="surface-card rounded-[var(--radius-lg)] p-6 sm:p-10 space-y-10">
+        {/* Two-column Narrative + 4 Highlights */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Narrative */}
+          <div className="lg:col-span-7 space-y-5 text-sm sm:text-base text-[var(--color-text-muted)] leading-[1.7] max-w-prose">
+            <p className="text-[var(--color-text)]">
+              {bio ||
+                `I am someone who thrives on learning, problem-solving, and continuous growth. My personality blends curiosity, adaptability, and persistence, which helps me approach challenges with optimism and clarity. I value collaboration and clear communication, and I am equally comfortable taking initiative and working independently.`}
+            </p>
 
-        {/* Ambient Subtle Glow */}
-        <div className="absolute -top-20 -right-20 w-64 h-64 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none"></div>
+            <p>
+              Currently pursuing my{' '}
+              <strong className="font-semibold text-[var(--color-text)]">
+                {highlights.degree} at {highlights.college}
+              </strong>
+              , my core engineering focus spans{' '}
+              <strong className="font-semibold text-[var(--color-text)]">
+                {highlights.majorDomain}
+              </strong>
+              , backend microservices, distributed web systems, and applied machine learning research in{' '}
+              <strong className="font-semibold text-[var(--color-text)]">
+                {highlights.specialization}
+              </strong>
+              .
+            </p>
 
-        {/* Body Paragraphs */}
-        <div className="space-y-6 text-slate-300 leading-relaxed text-sm sm:text-base font-sans">
-          <p>
-            {bio || `I am someone who thrives on learning, problem-solving, and continuous growth. My personality blends curiosity, adaptability, and persistence, which helps me approach challenges with optimism and clarity. I value collaboration and clear communication, but I am equally comfortable taking initiative and working independently.`}
-          </p>
-
-          <p>
-            Currently pursuing my <strong className="text-white font-semibold">{highlights.degree} at {highlights.college}</strong>, my core engineering focus spans <strong className="text-cyan-300 font-semibold">{highlights.majorDomain}</strong>, high-throughput backend microservices, modern distributed web systems, and applied machine learning research in <strong className="text-emerald-300 font-semibold">{highlights.specialization}</strong>.
-          </p>
-
-          <p className="text-slate-400 text-xs sm:text-sm italic border-l-2 border-cyan-500/80 pl-4 py-2 bg-cyan-950/20 rounded-r-xl">
-            "At my core, I am driven by a desire to make an impact, stay open to new perspectives, and keep evolving both personally and professionally."
-          </p>
-        </div>
-
-        {/* Highlights Grid with Software Development First, College & Specialization */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-10 pt-8 border-t border-slate-800/80">
-          <div className="p-4 rounded-xl bg-space-950/70 border border-slate-800/90 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
-              <GraduationCap className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-[10px] text-slate-500 font-mono uppercase tracking-wider">Degree</div>
-              <div className="text-xs font-semibold text-white">{highlights.degree}</div>
-            </div>
+            <blockquote className="text-xs sm:text-sm italic border-l-2 border-[var(--color-accent)] pl-4 py-1 text-[var(--color-text-muted)]">
+              &ldquo;At my core, I am driven by a desire to make an impact, stay open to new perspectives, and keep evolving both personally and professionally.&rdquo;
+            </blockquote>
           </div>
 
-          <div className="p-4 rounded-xl bg-space-950/70 border border-slate-800/90 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 shrink-0">
-              <Building className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-[10px] text-slate-500 font-mono uppercase tracking-wider">College</div>
-              <div className="text-xs font-semibold text-white">{highlights.college}</div>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-xl bg-space-950/70 border border-slate-800/90 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0">
-              <Code2 className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-[10px] text-slate-500 font-mono uppercase tracking-wider">Major Domain</div>
-              <div className="text-xs font-semibold text-sky-300">{highlights.majorDomain}</div>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-xl bg-space-950/70 border border-slate-800/90 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
-              <Cpu className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-[10px] text-slate-500 font-mono uppercase tracking-wider">Specialization</div>
-              <div className="text-xs font-semibold text-emerald-300">{highlights.specialization}</div>
-            </div>
+          {/* 4 Editable Highlight Metrics */}
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+            {highlightItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className="p-4 rounded-[var(--radius-md)] bg-[var(--color-surface-muted)] border border-[var(--color-border)] flex items-center gap-3.5"
+                >
+                  <div className="w-9 h-9 rounded-[var(--radius-sm)] bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)] shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-tech text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
+                      {item.label}
+                    </div>
+                    <div className="text-sm font-semibold text-[var(--color-text)] truncate">
+                      {item.value}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Large Classy Showcase (Developer -> Programmer -> Gamer -> Coder) Positioned at Bottom */}
-        <div className="mt-12 pt-10 border-t border-slate-800/80 text-center relative overflow-hidden space-y-2">
-          {/* Top Line: The Portfolio Website of The */}
-          <div className="inline-flex items-center gap-2 mb-1 text-center">
-            <span className="text-cyan-400 font-mono text-xs">✦</span>
-            <span className="font-tech text-xs sm:text-sm font-semibold tracking-widest uppercase text-slate-300">
-              The Portfolio Website of The
-            </span>
-            <span className="text-cyan-400 font-mono text-xs">✦</span>
-          </div>
+        {/* Refined Editorial Role Signature Strip (Preserving Dynamic Showcase + Handwriting/Display Admin Font) */}
+        <div className="pt-8 border-t border-[var(--color-border)] text-center space-y-3">
+          <p className="font-tech text-xs uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+            The Portfolio Website of The
+          </p>
 
-          {/* Giant Animated Rotating Title (Classy Modern Heading Font) */}
-          <div className="h-20 sm:h-28 md:h-32 flex items-center justify-center relative">
+          <div className="h-16 sm:h-20 md:h-24 flex items-center justify-center overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.div
                 key={safeIndex}
-                initial={{ y: 22, opacity: 0, filter: 'blur(6px)', scale: 0.96 }}
-                animate={{ y: 0, opacity: 1, filter: 'blur(0px)', scale: 1 }}
-                exit={{ y: -22, opacity: 0, filter: 'blur(6px)', scale: 0.96 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="relative"
+                initial={{ y: 12, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -12, opacity: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
-                <h3 className={`text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black font-heading font-showcase tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-r ${theme.primaryGradient} select-none drop-shadow-[0_0_35px_rgba(6,182,212,0.35)]`}>
+                <h3 className="font-showcase text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[var(--color-text)] select-none">
                   {rolesList[safeIndex]}
                 </h3>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Bottom Line: Name & Engineering Discipline */}
-          <div className="pt-1 flex items-center justify-center gap-2 text-sm sm:text-base text-slate-300">
-            <span className="text-white font-heading font-bold text-base sm:text-lg tracking-wide">
+          <div className="flex items-center justify-center gap-2.5 text-sm">
+            <span className="font-heading font-semibold text-[var(--color-text)]">
               {profileData?.name || 'Amit Chauhan'}
             </span>
-            <span className="text-slate-600 font-mono text-xs">|</span>
-            <span className={`font-tech text-xs sm:text-sm font-semibold uppercase tracking-wider ${theme.accentText}`}>
+            <span className="text-[var(--color-border)]">/</span>
+            <span className="font-tech text-xs uppercase tracking-wider text-[var(--color-accent)] font-medium">
               {disciplineText}
             </span>
           </div>
 
-          {/* Subtle pill indicator dots showing cycling progress */}
           {rolesList.length > 1 && (
-            <div className="flex items-center justify-center gap-2 pt-3">
-              {rolesList.map((_, idx) => (
+            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-2">
+              {rolesList.map((role, idx) => (
                 <button
-                  key={idx}
+                  key={`${role}-${idx}`}
+                  type="button"
                   onClick={() => setRoleIndex(idx)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    idx === safeIndex 
-                      ? 'w-7 bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]' 
-                      : 'w-2 bg-slate-700 hover:bg-slate-500'
+                  className={`px-2.5 py-1 rounded-md font-tech text-[11px] uppercase tracking-wider transition-colors duration-150 ${
+                    idx === safeIndex
+                      ? 'bg-[var(--color-accent-subtle)] text-[var(--color-accent)] font-medium'
+                      : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
                   }`}
-                  aria-label={`Jump to role ${idx + 1}`}
-                />
+                >
+                  {role}
+                </button>
               ))}
             </div>
           )}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

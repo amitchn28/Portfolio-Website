@@ -4,17 +4,26 @@
 
 :root {
   color-scheme: dark;
+  --admin-bg: #0B0D10;
+  --admin-surface: #13171D;
+  --admin-surface-muted: #1A2028;
+  --admin-text: #F3F5F7;
+  --admin-text-muted: #A1AAB5;
+  --admin-border: #29313B;
+  --admin-accent: #8792FF;
+  --admin-accent-hover: #727FF5;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--admin-bg);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #080d16;
-  color: #f1f5f9;
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
   font-family: 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
 }
@@ -25,25 +34,27 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #080d16;
+  background: var(--admin-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e2c40;
-  border-radius: 4px;
+  background: var(--admin-border);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #e2b17a;
+  background: var(--admin-text-muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 2px;
 }
 
 .cyber-accent {
-  background: linear-gradient(135deg, #fcead6 0%, #e2b17a 50%, #8caecf 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--admin-accent);
 }
 
 .cyber-card {
-  background: rgba(10, 16, 29, 0.75);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(226, 177, 122, 0.16);
-  transition: all 0.25s ease-in-out;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  transition: border-color 180ms ease;
 }

@@ -2,21 +2,209 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ========================================================================= */
+/* Design Tokens (UI_DESIGN_SYSTEM.md)                                       */
+/* ========================================================================= */
+
 :root {
+  --color-bg: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EEF1F4;
+  --color-text: #17191D;
+  --color-text-muted: #626A75;
+  --color-border: #E2E6EB;
+  --color-accent: #5B6CFF;
+  --color-accent-hover: #4657E8;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-subtle: rgba(91, 108, 255, 0.10);
+  --color-success: #16865B;
+  --color-warning: #A96812;
+  --color-nav-bg: rgba(247, 248, 250, 0.85);
+
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-showcase: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --font-accent: 'Geist Mono', 'JetBrains Mono', monospace;
+
+  --container-max: 1240px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  color-scheme: light;
+}
+
+/* Dark Default: Precision Linear Dark */
+html[data-color-mode="dark"],
+html.dark {
+  --color-bg: #0B0D10;
+  --color-surface: #13171D;
+  --color-surface-muted: #1A2028;
+  --color-text: #F3F5F7;
+  --color-text-muted: #A1AAB5;
+  --color-border: #29313B;
+  --color-accent: #8792FF;
+  --color-accent-hover: #727FF5;
+  --color-accent-ink: #0B0D10;
+  --color-accent-subtle: rgba(135, 146, 255, 0.12);
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-nav-bg: rgba(11, 13, 16, 0.84);
+
   color-scheme: dark;
 }
 
+/* Specific Accent Presets (only override accent when matching mode, or full palette) */
+html[data-theme="editorial-light"][data-color-mode="light"] {
+  --color-bg: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EEF1F4;
+  --color-text: #17191D;
+  --color-text-muted: #626A75;
+  --color-border: #E2E6EB;
+  --color-accent: #5B6CFF;
+  --color-accent-hover: #4657E8;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-subtle: rgba(91, 108, 255, 0.10);
+}
+
+html[data-theme="swiss-light"][data-color-mode="light"] {
+  --color-bg: #F8F9FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #ECEFF2;
+  --color-text: #111315;
+  --color-text-muted: #5E6670;
+  --color-border: #DFE3E8;
+  --color-accent: #18181B;
+  --color-accent-hover: #27272A;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-subtle: rgba(24, 24, 27, 0.08);
+}
+
+html[data-theme="coastal-slate"][data-color-mode="dark"],
+html[data-theme="mumbai-twilight"][data-color-mode="dark"] {
+  --color-accent: #D4A373;
+  --color-accent-hover: #C28E5C;
+  --color-accent-ink: #0B0D10;
+  --color-accent-subtle: rgba(212, 163, 115, 0.12);
+}
+
+html[data-theme="coastal-slate"][data-color-mode="light"],
+html[data-theme="mumbai-twilight"][data-color-mode="light"] {
+  --color-accent: #9A5B25;
+  --color-accent-hover: #7D481B;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-subtle: rgba(154, 91, 37, 0.10);
+}
+
+html[data-theme="vercel-mono"][data-color-mode="dark"] {
+  --color-bg: #09090B;
+  --color-surface: #111114;
+  --color-surface-muted: #18181C;
+  --color-border: #27272A;
+  --color-accent: #FAFAFA;
+  --color-accent-hover: #E4E4E7;
+  --color-accent-ink: #09090B;
+  --color-accent-subtle: rgba(250, 250, 250, 0.10);
+}
+
+html[data-theme="emerald-precision"][data-color-mode="dark"],
+html[data-theme="emerald-matrix"][data-color-mode="dark"],
+html[data-theme="vibrant-aurora"][data-color-mode="dark"] {
+  --color-accent: #34D399;
+  --color-accent-hover: #10B981;
+  --color-accent-ink: #090D0B;
+  --color-accent-subtle: rgba(52, 211, 153, 0.12);
+}
+
+html[data-theme="emerald-precision"][data-color-mode="light"],
+html[data-theme="emerald-matrix"][data-color-mode="light"],
+html[data-theme="vibrant-aurora"][data-color-mode="light"] {
+  --color-accent: #0F766E;
+  --color-accent-hover: #115E59;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-subtle: rgba(15, 118, 110, 0.10);
+}
+
+/* ========================================================================= */
+/* Typography Overrides (Controlled Live via Admin CMS)                      */
+/* ========================================================================= */
+
+/* 1. Heading & Display Font */
+html[data-heading-font="plus-jakarta-sans"] { --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+html[data-heading-font="inter"] { --font-heading: 'Inter', system-ui, sans-serif; }
+html[data-heading-font="geist"] { --font-heading: 'Geist', 'Inter', sans-serif; }
+html[data-heading-font="manrope"] { --font-heading: 'Manrope', 'Inter', sans-serif; }
+html[data-heading-font="outfit"] { --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+html[data-heading-font="space-grotesk"] { --font-heading: 'Space Grotesk', sans-serif; }
+html[data-heading-font="syne"] { --font-heading: 'Syne', sans-serif; }
+html[data-heading-font="jetbrains-mono"] { --font-heading: 'JetBrains Mono', monospace; }
+
+/* 2. Body & Reading Font */
+html[data-body-font="inter"] { --font-body: 'Inter', system-ui, sans-serif; }
+html[data-body-font="geist"] { --font-body: 'Geist', 'Inter', sans-serif; }
+html[data-body-font="plus-jakarta-sans"] { --font-body: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+html[data-body-font="manrope"] { --font-body: 'Manrope', 'Inter', sans-serif; }
+html[data-body-font="outfit"] { --font-body: 'Outfit', 'Inter', sans-serif; }
+
+/* 3. Showcase & Handwriting Font (Developer/Programmer/Gamer/Coder Banner) */
+html[data-showcase-font="outfit"] { --font-showcase: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+html[data-showcase-font="caveat"] { --font-showcase: 'Caveat', cursive; }
+html[data-showcase-font="kalam"] { --font-showcase: 'Kalam', cursive; }
+html[data-showcase-font="instrument-serif"] { --font-showcase: 'Instrument Serif', Georgia, serif; }
+html[data-showcase-font="syne"] { --font-showcase: 'Syne', sans-serif; }
+html[data-showcase-font="space-grotesk"] { --font-showcase: 'Space Grotesk', sans-serif; }
+html[data-showcase-font="orbitron"] { --font-showcase: 'Orbitron', sans-serif; }
+html[data-showcase-font="silkscreen"] { --font-showcase: 'Silkscreen', monospace; }
+
+/* 4. Technical Labels, Badges & Pixelated Areas */
+html[data-accent-font="geist-mono"] { --font-accent: 'Geist Mono', 'JetBrains Mono', monospace; }
+html[data-accent-font="ibm-plex-mono"] { --font-accent: 'IBM Plex Mono', monospace; }
+html[data-accent-font="jetbrains-mono"] { --font-accent: 'JetBrains Mono', monospace; }
+html[data-accent-font="space-grotesk"] { --font-accent: 'Space Grotesk', sans-serif; }
+html[data-accent-font="silkscreen"] { --font-accent: 'Silkscreen', monospace; }
+html[data-accent-font="vt323"] { --font-accent: 'VT323', monospace; }
+
 html {
   scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #020617;
-  color: #f1f5f9;
-  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
   overflow-x: hidden;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.font-heading,
+.font-display {
+  font-family: var(--font-heading);
+}
+
+.font-showcase {
+  font-family: var(--font-showcase);
+}
+
+.font-tech,
+.pixel-text,
+.font-pixel {
+  font-family: var(--font-accent);
+}
+
+html[data-accent-font="silkscreen"] .font-tech,
+html[data-accent-font="silkscreen"] .pixel-text {
+  letter-spacing: 0.06em;
+}
+
+html[data-accent-font="vt323"] .font-tech,
+html[data-accent-font="vt323"] .pixel-text {
+  letter-spacing: 0.08em;
+  font-size: 1.1em;
 }
 
 /* Custom Scrollbar */
@@ -25,174 +213,46 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: var(--color-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0f2847;
-  border-radius: 4px;
+  background: var(--color-border);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #06b6d4;
+  background: var(--color-text-muted);
 }
 
-/* Cyber Aqua & Aurora Emerald Gradient Accent */
-.cyber-accent {
-  background: linear-gradient(135deg, #38bdf8 0%, #06b6d4 45%, #10b981 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Accessible focus-visible indicator */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-.cyber-card {
-  background: rgba(5, 11, 24, 0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(6, 182, 212, 0.15);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Subtle surface utilities */
+.surface-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
-.cyber-card:hover {
-  border-color: rgba(6, 182, 212, 0.45);
-  box-shadow: 0 12px 35px -10px rgba(6, 182, 212, 0.25);
+.surface-card-interactive:hover {
+  border-color: var(--color-text-muted);
 }
 
-/* Glassmorphism nav */
-.nav-pill {
-  background: rgba(4, 9, 20, 0.88);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(6, 182, 212, 0.22);
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.75), 0 0 25px -5px rgba(6, 182, 212, 0.18);
-  will-change: transform;
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* Subtle High-Tech Blueprint Grid */
-.bg-cyber-grid {
-  background-size: 48px 48px;
-  background-image:
-    linear-gradient(to right, rgba(6, 182, 212, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(6, 182, 212, 0.035) 1px, transparent 1px);
-}
-
-/* ========================================================================= */
-/* 1. Main Website & Heading Typography (Configurable in Admin CMS)          */
-/* Controls: Hero Title, Section Headings, Project Titles, Showcase Words   */
-/* ========================================================================= */
-
-.font-heading,
-.font-display,
-.font-showcase,
-[data-heading-font="outfit"] .font-heading,
-[data-heading-font="outfit"] .font-display,
-[data-heading-font="outfit"] .font-showcase,
-[data-font-choice="outfit"] .font-heading,
-[data-font-choice="outfit"] .font-showcase {
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
-}
-
-[data-heading-font="space-grotesk"] .font-heading,
-[data-heading-font="space-grotesk"] .font-display,
-[data-heading-font="space-grotesk"] .font-showcase,
-[data-font-choice="space-grotesk"] .font-heading,
-[data-font-choice="space-grotesk"] .font-showcase {
-  font-family: 'Space Grotesk', sans-serif !important;
-}
-
-[data-heading-font="syne"] .font-heading,
-[data-heading-font="syne"] .font-display,
-[data-heading-font="syne"] .font-showcase,
-[data-font-choice="syne"] .font-heading,
-[data-font-choice="syne"] .font-showcase {
-  font-family: 'Syne', sans-serif !important;
-}
-
-[data-heading-font="plus-jakarta-sans"] .font-heading,
-[data-heading-font="plus-jakarta-sans"] .font-display,
-[data-heading-font="plus-jakarta-sans"] .font-showcase {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-}
-
-[data-heading-font="sora"] .font-heading,
-[data-heading-font="sora"] .font-display,
-[data-heading-font="sora"] .font-showcase {
-  font-family: 'Sora', sans-serif !important;
-}
-
-[data-heading-font="orbitron"] .font-heading,
-[data-heading-font="orbitron"] .font-display,
-[data-heading-font="orbitron"] .font-showcase {
-  font-family: 'Orbitron', sans-serif !important;
-}
-
-[data-heading-font="jetbrains-mono"] .font-heading,
-[data-heading-font="jetbrains-mono"] .font-display,
-[data-heading-font="jetbrains-mono"] .font-showcase,
-[data-font-choice="jetbrains-mono"] .font-heading,
-[data-font-choice="jetbrains-mono"] .font-showcase {
-  font-family: 'JetBrains Mono', monospace !important;
-}
-
-[data-heading-font="inter"] .font-heading,
-[data-heading-font="inter"] .font-display,
-[data-heading-font="inter"] .font-showcase,
-[data-font-choice="inter"] .font-heading,
-[data-font-choice="inter"] .font-showcase {
-  font-family: 'Inter', sans-serif !important;
-}
-
-/* ========================================================================= */
-/* 2. Accent & Badge Typography (The Pixelated Area Texts)                   */
-/* Controls: Section Badge Pills, Hero Tech Badges, Handles, Highlight Stats  */
-/* ========================================================================= */
-
-.pixel-text,
-.font-pixel,
-.font-tech,
-[data-accent-font="space-grotesk"] .pixel-text,
-[data-accent-font="space-grotesk"] .font-pixel,
-[data-accent-font="space-grotesk"] .font-tech,
-[data-font-mode="modern"] .pixel-text,
-[data-font-mode="modern"] .font-pixel,
-[data-font-mode="modern"] .font-tech {
-  font-family: 'Space Grotesk', 'JetBrains Mono', sans-serif !important;
-  letter-spacing: 0.05em;
-}
-
-[data-accent-font="silkscreen"] .pixel-text,
-[data-accent-font="silkscreen"] .font-pixel,
-[data-accent-font="silkscreen"] .font-tech,
-[data-font-mode="pixel"] .pixel-text,
-[data-font-mode="pixel"] .font-pixel,
-[data-font-mode="pixel"] .font-tech {
-  font-family: 'Silkscreen', monospace !important;
-  letter-spacing: 0.08em !important;
-}
-
-[data-accent-font="vt323"] .pixel-text,
-[data-accent-font="vt323"] .font-pixel,
-[data-accent-font="vt323"] .font-tech {
-  font-family: 'VT323', monospace !important;
-  letter-spacing: 0.12em !important;
-  font-size: 1.15em;
-}
-
-[data-accent-font="press-start"] .pixel-text,
-[data-accent-font="press-start"] .font-pixel,
-[data-accent-font="press-start"] .font-tech {
-  font-family: 'Press Start 2P', monospace !important;
-  letter-spacing: 0.06em !important;
-  font-size: 0.8em;
-}
-
-[data-accent-font="jetbrains-mono"] .pixel-text,
-[data-accent-font="jetbrains-mono"] .font-pixel,
-[data-accent-font="jetbrains-mono"] .font-tech {
-  font-family: 'JetBrains Mono', monospace !important;
-  letter-spacing: 0.05em;
-}
-
-/* Hide scrollbar for Chrome, Safari, Edge, and Firefox */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

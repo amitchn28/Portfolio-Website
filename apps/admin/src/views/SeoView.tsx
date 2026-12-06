@@ -190,7 +190,7 @@ export const SeoView: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-cyber font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-glow-purple transition-all disabled:opacity-60"
+            className="px-6 py-2.5 rounded-xl bg-[#8792FF] hover:bg-[#727FF5] text-[#0B0D10] font-semibold font-semibold text-xs flex items-center gap-2 transition-all disabled:opacity-60"
           >
             {saving ? (
               <>

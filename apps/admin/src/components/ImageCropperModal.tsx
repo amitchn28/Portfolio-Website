@@ -331,16 +331,16 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
             type="button"
             onClick={handleApply}
             disabled={isUploading}
-            className="px-5 py-2 rounded-xl text-xs font-bold font-cyber uppercase tracking-wider text-slate-950 bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 shadow-lg shadow-amber-500/25 flex items-center gap-2 transition-all disabled:opacity-50"
+            className="px-5 py-2 rounded-lg text-xs font-semibold text-[#0B0D10] bg-[#8792FF] hover:bg-[#727FF5] flex items-center gap-2 transition-colors disabled:opacity-50"
           >
             {isUploading ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#0B0D10]" />
                 <span>Uploading Adjusted Photo...</span>
               </>
             ) : (
               <>
-                <Check className="w-4 h-4 text-slate-950" />
+                <Check className="w-4 h-4 text-[#0B0D10]" />
                 <span>Save &amp; Apply Photo</span>
               </>
             )}

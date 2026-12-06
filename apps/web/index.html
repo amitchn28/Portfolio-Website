@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6CFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='5'/><path d='M8.5 16L12 8l3.5 8'/><path d='M9.75 13.5h4.5'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <!-- Primary SEO -->
@@ -12,7 +12,7 @@
     <meta name="keywords" content="Amit Chauhan, Portfolio, CS Student, Software Engineer, Full-Stack Developer, AI Developer, React, TypeScript, Python, Node.js" />
     <meta name="author" content="Amit Chauhan" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="http://localhost:3000/" />
+    <link rel="canonical" href="https://amiiit-portfolio.vercel.app/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -32,11 +32,11 @@
       "@graph": [
         {
           "@type": "Person",
-          "@id": "http://localhost:3000/#person",
+          "@id": "https://amiiit-portfolio.vercel.app/#person",
           "name": "Amit Chauhan",
           "jobTitle": "Software Engineer & AI Developer",
           "description": "Building intelligent systems, scalable full-stack web applications, and hybrid AI solutions.",
-          "url": "http://localhost:3000",
+          "url": "https://amiiit-portfolio.vercel.app",
           "sameAs": [
             "https://www.linkedin.com/in/amit-chauhan-613833329",
             "https://github.com/amitchn28"
@@ -54,11 +54,11 @@
         },
         {
           "@type": "WebSite",
-          "@id": "http://localhost:3000/#website",
-          "url": "http://localhost:3000",
+          "@id": "https://amiiit-portfolio.vercel.app/#website",
+          "url": "https://amiiit-portfolio.vercel.app",
           "name": "Amit Chauhan — Software Engineer & AI Developer Portfolio",
           "description": "Official personal portfolio showcasing engineering projects, technical skills, and research.",
-          "publisher": { "@id": "http://localhost:3000/#person" }
+          "publisher": { "@id": "https://amiiit-portfolio.vercel.app/#person" }
         }
       ]
     }
@@ -67,25 +67,34 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&family=VT323&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=VT323&display=swap" rel="stylesheet">
 
     <!-- Zero-Flash Immediate Theme & Typography Initializer -->
     <script>
       (function() {
         try {
-          var t = localStorage.getItem('amit_site_theme') || 'sapphire-glow';
-          var hf = localStorage.getItem('amit_heading_font') || localStorage.getItem('amit_font_choice') || 'outfit';
-          var af = localStorage.getItem('amit_accent_font') || (localStorage.getItem('amit_font_mode') === 'pixel' ? 'silkscreen' : 'space-grotesk');
-          document.documentElement.setAttribute('data-theme', t);
-          document.documentElement.setAttribute('data-heading-font', hf);
-          document.documentElement.setAttribute('data-accent-font', af);
-          document.documentElement.setAttribute('data-font-mode', af === 'silkscreen' || af === 'vt323' || af === 'press-start' ? 'pixel' : 'modern');
-          document.documentElement.setAttribute('data-font-choice', hf);
+          var t = localStorage.getItem('amit_site_theme') || 'linear-dark';
+          var lightThemes = ['editorial-light', 'swiss-light'];
+          var storedMode = localStorage.getItem('amit_color_mode');
+          var mode = storedMode || (lightThemes.indexOf(t) !== -1 ? 'light' : 'dark');
+          var hf = localStorage.getItem('amit_heading_font') || localStorage.getItem('amit_font_choice') || 'plus-jakarta-sans';
+          var bf = localStorage.getItem('amit_body_font') || 'inter';
+          var sf = localStorage.getItem('amit_showcase_font') || hf || 'outfit';
+          var af = localStorage.getItem('amit_accent_font') || 'geist-mono';
+
+          var root = document.documentElement;
+          root.setAttribute('data-theme', t);
+          root.setAttribute('data-color-mode', mode);
+          root.classList.toggle('dark', mode === 'dark');
+          root.setAttribute('data-heading-font', hf);
+          root.setAttribute('data-body-font', bf);
+          root.setAttribute('data-showcase-font', sf);
+          root.setAttribute('data-accent-font', af);
         } catch(e) {}
       })();
     </script>
   </head>
-  <body class="bg-[#020617] text-slate-100 antialiased selection:bg-cyan-500 selection:text-black overflow-x-hidden">
+  <body class="antialiased overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

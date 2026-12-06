@@ -200,7 +200,7 @@ export const ResumeView: React.FC = () => {
             <button
               type="submit"
               disabled={uploading || !form.fileUrl}
-              className="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-cyber font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-glow-purple transition-all disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl bg-[#8792FF] hover:bg-[#727FF5] text-[#0B0D10] font-semibold font-semibold text-xs flex items-center justify-center gap-2 transition-all disabled:opacity-50"
             >
               <span>Save Resume Record</span>
             </button>
@@ -235,7 +235,7 @@ export const ResumeView: React.FC = () => {
                 <div
                   key={r.id}
                   className={`p-5 rounded-2xl bg-space-900/80 border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                    r.isPrimary ? 'border-purple-500/50 shadow-glow-card' : 'border-slate-800'
+                    r.isPrimary ? 'border-purple-500/50' : 'border-slate-800'
                   }`}
                 >
                   <div className="space-y-1.5">

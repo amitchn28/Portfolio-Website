@@ -186,21 +186,20 @@ export const ProfileView: React.FC = () => {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Photo Management Card */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-space-900/80 border border-slate-800 space-y-5">
-          <h2 className="text-sm font-cyber font-bold uppercase tracking-wider text-amber-400">
+        <div className="p-6 sm:p-8 rounded-xl bg-space-900 border border-[#29313B] space-y-5">
+          <h2 className="text-sm font-semibold text-[#F3F5F7]">
             Profile Photo
           </h2>
 
           <div className="flex flex-col sm:flex-row items-center gap-6">
-            {/* Avatar Circle Preview with Coastal Sunset Halo */}
-            <div className="relative group shrink-0">
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-amber-400 via-sky-400 to-amber-300 rounded-full blur-md opacity-85 group-hover:opacity-100 transition duration-300 animate-pulse-slow"></div>
-              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-amber-400/80 bg-space-950 flex items-center justify-center shadow-xl">
+            {/* Avatar Preview */}
+            <div className="relative shrink-0">
+              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-[#29313B] bg-space-950 flex items-center justify-center">
                 {formData.avatarUrl ? (
                   <img
                     src={getAssetUrl(formData.avatarUrl)}
                     alt="Profile Avatar Preview"
-                    className="w-full h-full object-cover rounded-full"
+                    className="w-full h-full object-cover"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = '/avatar.webp';
                     }}
@@ -228,10 +227,10 @@ export const ProfileView: React.FC = () => {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingImage}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-slate-950 font-cyber font-bold text-xs flex items-center gap-2 shadow-md shadow-amber-500/20 transition-all disabled:opacity-50"
+                  className="px-4 py-2 rounded-lg bg-[#8792FF] hover:bg-[#727FF5] text-[#0B0D10] font-semibold text-xs flex items-center gap-2 transition-colors disabled:opacity-50"
                 >
                   {uploadingImage ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#0B0D10]" />
                   ) : (
                     <Camera className="w-4 h-4" />
                   )}
@@ -243,10 +242,10 @@ export const ProfileView: React.FC = () => {
                     type="button"
                     onClick={handleAdjustCurrentPhoto}
                     disabled={uploadingImage}
-                    className="px-4 py-2 rounded-xl bg-space-950 hover:bg-slate-800 text-amber-300 border border-amber-400/40 text-xs font-medium flex items-center gap-1.5 transition-colors disabled:opacity-50"
+                    className="px-4 py-2 rounded-lg bg-[#0B0D10] hover:bg-[#1A2028] text-[#F3F5F7] border border-[#29313B] text-xs font-medium flex items-center gap-1.5 transition-colors disabled:opacity-50"
                     title="Crop, zoom, or reposition current photo"
                   >
-                    <Crop className="w-3.5 h-3.5 text-amber-400" />
+                    <Crop className="w-3.5 h-3.5 text-[#8792FF]" />
                     <span>Adjust Photo</span>
                   </button>
                 )}
@@ -568,11 +567,11 @@ export const ProfileView: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-400 to-amber-600 hover:brightness-110 text-slate-950 font-cyber font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-amber-500/25 transition-all disabled:opacity-60"
+            className="px-6 py-2.5 rounded-lg bg-[#8792FF] hover:bg-[#727FF5] text-[#0B0D10] font-semibold text-xs sm:text-sm flex items-center gap-2 transition-colors disabled:opacity-60"
           >
             {saving ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#0B0D10]" />
                 <span>Saving to Database...</span>
               </>
             ) : (

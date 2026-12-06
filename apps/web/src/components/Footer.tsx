@@ -1,87 +1,90 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail, Code2 } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  profileData?: any;
+  socialsList?: any[];
+}
+
+export const Footer: React.FC<FooterProps> = ({ profileData, socialsList }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const linkedinUrl =
+    socialsList?.find((s) => s.platform?.toLowerCase() === 'linkedin')?.url ||
+    'https://www.linkedin.com/in/amit-chauhan-613833329';
+  const githubUrl =
+    socialsList?.find((s) => s.platform?.toLowerCase() === 'github')?.url ||
+    'https://github.com/amitchn28';
+
   return (
-    <footer className="relative border-t border-slate-800/80 bg-space-950/80 backdrop-blur-md pt-14 pb-8 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 pb-10">
-        {/* Brand & Tagline */}
-        <div className="space-y-2 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2">
-            <div className="w-7 h-7 rounded-lg bg-cyan-600/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-              <Code2 className="w-4 h-4" />
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)]/40">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 py-10 space-y-8">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-md bg-[var(--color-surface-muted)] border border-[var(--color-border)] flex items-center justify-center font-heading text-[11px] font-bold text-[var(--color-text)]">
+                AC
+              </span>
+              <span className="font-heading font-semibold text-sm text-[var(--color-text)]">
+                {profileData?.name || 'Amit Chauhan'}
+              </span>
             </div>
-            <span className="font-heading font-bold text-base text-white tracking-wider">
-              AMIT CHAUHAN
-            </span>
+            <p className="text-xs text-[var(--color-text-muted)] max-w-sm">
+              Software Engineer &amp; AI Developer &bull; Computer Engineering
+            </p>
           </div>
-          <p className="text-xs text-slate-400 max-w-sm">
-            Software Engineer &amp; AI Developer &bull; CS Student. Building intelligent systems, scalable web applications, and hybrid AI solutions.
-          </p>
+
+          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-[var(--color-text-muted)]">
+            <a href="#home" className="hover:text-[var(--color-text)] transition-colors">Home</a>
+            <a href="#projects" className="hover:text-[var(--color-text)] transition-colors">Projects</a>
+            <a href="#about" className="hover:text-[var(--color-text)] transition-colors">About</a>
+            <a href="#skills" className="hover:text-[var(--color-text)] transition-colors">Skills</a>
+            <a href="#education" className="hover:text-[var(--color-text)] transition-colors">Education</a>
+            <a href="#contact" className="hover:text-[var(--color-text)] transition-colors">Contact</a>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="w-8 h-8 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-muted)] flex items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
+            >
+              <Linkedin className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="w-8 h-8 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-muted)] flex items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
+            >
+              <Github className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="#contact"
+              aria-label="Contact"
+              className="w-8 h-8 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-muted)] flex items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5" />
+            </a>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="w-8 h-8 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-muted)] flex items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors ml-1"
+            >
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
 
-        {/* Quick Nav Links */}
-        <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-slate-400">
-          <a href="#home" className="hover:text-cyan-400 transition-colors">Home</a>
-          <a href="#about" className="hover:text-cyan-400 transition-colors">About</a>
-          <a href="#education" className="hover:text-cyan-400 transition-colors">Education</a>
-          <a href="#projects" className="hover:text-cyan-400 transition-colors">Projects</a>
-          <a href="#skills" className="hover:text-cyan-400 transition-colors">Skills</a>
-          <a href="#profiles" className="hover:text-cyan-400 transition-colors">Profiles</a>
-          <a href="#contact" className="hover:text-cyan-400 transition-colors">Contact</a>
-        </div>
-
-        {/* Social Icons & Back to Top */}
-        <div className="flex items-center gap-3">
-          <a
-            href="https://www.linkedin.com/in/amit-chauhan-613833329"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="w-9 h-9 rounded-full bg-space-900 border border-slate-800 hover:border-cyan-500 flex items-center justify-center text-slate-400 hover:text-cyan-400 transition-colors"
-          >
-            <Linkedin className="w-4 h-4" />
-          </a>
-
-          <a
-            href="https://github.com/amitchn28"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="w-9 h-9 rounded-full bg-space-900 border border-slate-800 hover:border-emerald-500 flex items-center justify-center text-slate-400 hover:text-emerald-400 transition-colors"
-          >
-            <Github className="w-4 h-4" />
-          </a>
-
-          <a
-            href="#contact"
-            aria-label="Send a Message"
-            className="w-9 h-9 rounded-full bg-space-900 border border-slate-800 hover:border-cyan-500 flex items-center justify-center text-slate-400 hover:text-cyan-400 transition-colors"
-          >
-            <Mail className="w-4 h-4" />
-          </a>
-
-          <button
-            onClick={scrollToTop}
-            aria-label="Scroll to Top"
-            className="w-9 h-9 rounded-full bg-cyan-600/20 border border-cyan-500/30 hover:bg-cyan-600/40 flex items-center justify-center text-cyan-300 hover:text-white transition-colors ml-2"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Copyright */}
-      <div className="max-w-6xl mx-auto pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
-        <div>
-          &copy; {new Date().getFullYear()} Amit Chauhan. All rights reserved.
-        </div>
-        <div className="font-mono text-slate-500">
-          Designed with React, TypeScript &amp; Tailwind CSS &bull; Localhost Portfolio
+        <div className="pt-6 border-t border-[var(--color-border)] flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--color-text-muted)] gap-2">
+          <span>&copy; {new Date().getFullYear()} {profileData?.name || 'Amit Chauhan'}. All rights reserved.</span>
+          <span className="font-tech text-[11px]">Built with React &amp; TypeScript</span>
         </div>
       </div>
     </footer>

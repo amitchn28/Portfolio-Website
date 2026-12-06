@@ -159,7 +159,7 @@ export const ContactView: React.FC = () => {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-2 rounded-xl text-xs font-mono transition-colors ${
                 statusFilter === st
-                  ? 'bg-purple-600 text-white font-semibold shadow-glow-purple'
+                  ? 'bg-[#8792FF] text-[#0B0D10] font-semibold'
                   : 'bg-space-900 text-slate-400 hover:text-white border border-slate-800'
               }`}
             >
@@ -198,7 +198,7 @@ export const ContactView: React.FC = () => {
                   }}
                   className={`p-5 rounded-2xl bg-space-900/80 border transition-all cursor-pointer space-y-2 ${
                     isSelected
-                      ? 'border-purple-500 shadow-glow-card'
+                      ? 'border-purple-500'
                       : msg.status === 'UNREAD'
                       ? 'border-amber-500/40 bg-space-900'
                       : 'border-slate-800 hover:border-slate-700'
@@ -277,7 +277,7 @@ export const ContactView: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
                 <button
                   onClick={() => handleOpenReply(selectedMessage)}
-                  className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-cyber font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-glow-purple transition-all"
+                  className="px-4 py-2 rounded-xl bg-[#8792FF] hover:bg-[#727FF5] text-[#0B0D10] font-semibold font-semibold text-xs flex items-center gap-1.5 transition-all"
                 >
                   <Reply className="w-3.5 h-3.5" />
                   <span>Reply via Email</span>
@@ -374,7 +374,7 @@ export const ContactView: React.FC = () => {
                 <button
                   type="submit"
                   disabled={replyLoading}
-                  className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs text-white font-medium shadow-glow-purple flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-xl bg-[#8792FF] hover:bg-[#727FF5] text-xs text-[#0B0D10] font-semibold font-medium flex items-center gap-1.5"
                 >
                   {replyLoading ? (
                     <>

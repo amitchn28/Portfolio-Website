@@ -9,33 +9,33 @@ export default {
     extend: {
       colors: {
         space: {
-          950: '#060a12', // deep marine oceanic void
-          900: '#0a101d', // coastal twilight charcoal
-          850: '#10192a', // deep Arabian sea slate
-          800: '#172338', // steel twilight border/card
-          700: '#23344e', // coastal ridge hover
+          950: '#0B0D10', // Linear main dark canvas
+          900: '#13171D', // Elevated card/panel surface
+          850: '#1A2028', // Muted secondary surface
+          800: '#222933', // Subtle interactive surface
+          700: '#29313B', // Hairline border / hover divider
         },
         cyber: {
-          amber: '#e2b17a',
-          slate: '#385472',
-          mist: '#8fa5be',
-          purple: '#a855f7',
-          violet: '#8b5cf6',
-          fuchsia: '#d946ef',
-          cyan: '#06b6d4',
-          emerald: '#10b981',
+          amber: '#8792FF',
+          slate: '#29313B',
+          mist: '#A1AAB5',
+          purple: '#8792FF',
+          violet: '#727FF5',
+          fuchsia: '#8792FF',
+          cyan: '#8792FF',
+          emerald: '#34D399',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-        cyber: ['Syne', 'Space Grotesk', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        cyber: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+        mono: ['Geist Mono', 'JetBrains Mono', 'monospace'],
       },
       boxShadow: {
-        'glow-amber': '0 0 25px -5px rgba(226, 177, 122, 0.35)',
-        'glow-purple': '0 0 25px -5px rgba(226, 177, 122, 0.35)', // map legacy glow-purple to warm amber glow
-        'glow-card': '0 8px 32px 0 rgba(0, 0, 0, 0.45), 0 0 20px -3px rgba(226, 177, 122, 0.15)',
+        'glow-amber': '0 1px 2px rgba(0, 0, 0, 0.35)',
+        'glow-purple': '0 1px 2px rgba(0, 0, 0, 0.35)',
+        'glow-card': '0 8px 24px -4px rgba(0, 0, 0, 0.4)',
       },
     },
   },

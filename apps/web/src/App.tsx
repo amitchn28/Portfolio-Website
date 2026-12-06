@@ -1,28 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { DynamicBackground } from './components/DynamicBackground';
-import { CustomCursor } from './components/CustomCursor';
+import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Education } from './components/Education';
 import { Projects } from './components/Projects';
+import { About } from './components/About';
 import { Skills } from './components/Skills';
+import { Education } from './components/Education';
 import { Profiles } from './components/Profiles';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
-import { 
-  portfolioApi, 
-  FALLBACK_PROFILE, 
-  FALLBACK_EDUCATION, 
-  FALLBACK_SKILLS, 
-  FALLBACK_PROJECTS, 
-  FALLBACK_SOCIALS 
+import {
+  portfolioApi,
+  FALLBACK_PROFILE,
+  FALLBACK_EDUCATION,
+  FALLBACK_SKILLS,
+  FALLBACK_PROJECTS,
+  FALLBACK_SOCIALS,
 } from './services/api';
 
 const PortfolioInner: React.FC = () => {
-  const { theme, siteSettings } = useTheme();
+  const { siteSettings } = useTheme();
   const [profile, setProfile] = useState<any>(() => {
     try {
       const cached = localStorage.getItem('amit_cached_profile');
@@ -36,7 +35,6 @@ const PortfolioInner: React.FC = () => {
   const [socials, setSocials] = useState<any[]>(FALLBACK_SOCIALS);
   const [resumeOpen, setResumeOpen] = useState(false);
 
-  // Fetch dynamic data from PostgreSQL API on mount
   useEffect(() => {
     portfolioApi.recordEvent('PAGE_VIEW', '/');
 
@@ -90,39 +88,44 @@ const PortfolioInner: React.FC = () => {
     loadPortfolioData();
   }, []);
 
+  const isMaintenance = Boolean(siteSettings?.isMaintenance);
+
   return (
-    <div data-theme={theme.id} className="relative min-h-screen bg-[#070b16] text-slate-100 overflow-x-hidden selection:bg-cyan-500 selection:text-black">
-      {/* Interactive Precision HUD Cursor */}
-      <CustomCursor />
+    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] selection:bg-[var(--color-accent)] selection:text-[var(--color-accent-ink)]">
+      {/* Skip link for keyboard accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-[var(--radius-sm)] focus:bg-[var(--color-accent)] focus:text-[var(--color-accent-ink)] focus:text-sm focus:font-medium"
+      >
+        Skip to main content
+      </a>
 
-      {/* Dynamic Fluid Animated Background (Replaces Static Stars) */}
-      <DynamicBackground />
-
-      {/* Maintenance Mode Banner (When toggled in Admin CMS) */}
-      {siteSettings?.isMaintenance && (
-        <div className="fixed top-0 inset-x-0 z-[60] h-9 bg-gradient-to-r from-amber-500 via-orange-400 to-amber-500 text-slate-950 px-4 flex items-center justify-center text-xs font-bold font-mono tracking-wide shadow-lg border-b border-amber-600/40">
-          <span>⚠️ MAINTENANCE NOTICE: System upgrades in progress. Preview mode active.</span>
+      {/* Maintenance Mode Notice Banner (Pinned top, zero overlap with Navbar) */}
+      {isMaintenance && (
+        <div
+          role="status"
+          className="fixed top-0 inset-x-0 z-[60] h-9 bg-amber-500 text-slate-950 px-4 flex items-center justify-center text-xs font-medium tracking-wide border-b border-amber-600/30"
+        >
+          <span className="truncate">Maintenance notice: Scheduled portfolio updates are in progress.</span>
         </div>
       )}
 
-      {/* Floating Pill Navigation */}
+      {/* Clean Sticky Navigation */}
       <Navbar />
 
-      {/* Main Page Layout */}
-      <main className={`relative z-10 space-y-12 sm:space-y-16 ${siteSettings?.isMaintenance ? 'pt-8' : ''}`}>
-        <Hero profileData={profile} onOpenResume={() => setResumeOpen(true)} />
-        <About profileData={profile} />
-        <Education educationList={education} />
+      {/* Main Content */}
+      <main id="main-content" className={isMaintenance ? 'pt-9' : ''}>
+        <Hero profileData={profile} onOpenResume={() => setResumeOpen(true)} socialsList={socials} />
         <Projects projectsList={projects} />
+        <About profileData={profile} />
         <Skills skillsList={skills} />
+        <Education educationList={education} />
         <Profiles profileData={profile} socialsList={socials} />
         <Contact />
       </main>
 
-      {/* Footer */}
-      <Footer />
+      <Footer profileData={profile} socialsList={socials} />
 
-      {/* Resume Modal */}
       <ResumeModal
         isOpen={resumeOpen}
         onClose={() => setResumeOpen(false)}
@@ -134,9 +137,11 @@ const PortfolioInner: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <ThemeProvider>
-      <PortfolioInner />
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <PortfolioInner />
+      </ThemeProvider>
+    </MotionConfig>
   );
 };
 

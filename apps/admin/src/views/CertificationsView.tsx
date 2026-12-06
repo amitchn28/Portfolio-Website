@@ -127,7 +127,7 @@ export const CertificationsView: React.FC = () => {
 
         <button
           onClick={openCreateModal}
-          className="self-start sm:self-auto px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-cyber font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-glow-purple transition-all"
+          className="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#8792FF] hover:bg-[#727FF5] text-[#0B0D10] font-semibold font-semibold text-xs flex items-center gap-1.5 transition-all"
         >
           <Plus className="w-4 h-4" />
           <span>Add Certification</span>
@@ -307,7 +307,7 @@ export const CertificationsView: React.FC = () => {
                 <button
                   type="submit"
                   disabled={modalLoading}
-                  className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs text-white font-medium shadow-glow-purple"
+                  className="px-5 py-2 rounded-xl bg-[#8792FF] hover:bg-[#727FF5] text-xs text-[#0B0D10] font-semibold font-medium"
                 >
                   {modalLoading ? 'Saving...' : 'Save Certification'}
                 </button>
