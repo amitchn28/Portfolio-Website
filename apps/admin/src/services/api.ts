@@ -1,16 +1,19 @@
 const API_BASE = import.meta.env.VITE_ADMIN_API_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
-// Token Management
+// Token Management (session-scoped so closing the browser/tab logs out automatically)
 export const getStoredToken = (): string | null => {
-  return localStorage.getItem('amit_admin_token');
+  localStorage.removeItem('amit_admin_token');
+  return sessionStorage.getItem('amit_admin_token');
 };
 
 export const setStoredToken = (token: string): void => {
-  localStorage.setItem('amit_admin_token', token);
+  localStorage.removeItem('amit_admin_token');
+  sessionStorage.setItem('amit_admin_token', token);
 };
 
 export const removeStoredToken = (): void => {
   localStorage.removeItem('amit_admin_token');
+  sessionStorage.removeItem('amit_admin_token');
 };
 
 async function apiRequest<T = any>(endpoint: string, options: RequestInit = {}): Promise<T> {

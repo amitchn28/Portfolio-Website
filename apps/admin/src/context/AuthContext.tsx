@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { adminApi, getStoredToken } from '../services/api';
+import { adminApi, getStoredToken, removeStoredToken } from '../services/api';
 
 interface AdminUser {
   id: string;
@@ -35,9 +35,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (data?.user) {
         setUser(data.user);
       } else {
+        removeStoredToken();
         setUser(null);
       }
     } catch {
+      removeStoredToken();
       setUser(null);
     } finally {
       setIsLoading(false);

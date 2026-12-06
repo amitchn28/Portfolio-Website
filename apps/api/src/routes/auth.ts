@@ -111,12 +111,11 @@ router.post(
         },
       });
 
-      // Set secure HTTP-only cookie (supports cross-origin Vercel frontends in production)
+      // Set secure HTTP-only session cookie (clears when browser closes; supports cross-origin Vercel frontends in production)
       res.cookie('admin_token', token, {
         httpOnly: true,
         secure: env.IS_PROD,
         sameSite: env.IS_PROD ? 'none' : 'lax',
-        maxAge: 7 * 24 * 60 * 60 * 1000,
       });
 
       res.status(200).json({

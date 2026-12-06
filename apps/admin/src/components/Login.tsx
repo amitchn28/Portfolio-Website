@@ -119,7 +119,7 @@ export const Login: React.FC = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="amitchn28@gmail.com"
+                placeholder="admin@example.com"
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-space-950/80 border border-slate-800 focus:border-amber-400 text-sm text-white placeholder-slate-600 focus:outline-none transition-colors"
               />
             </div>
@@ -220,7 +220,7 @@ export const Login: React.FC = () => {
                     required
                     value={forgotEmail}
                     onChange={(e) => setForgotEmail(e.target.value)}
-                    placeholder="amitchn28@gmail.com or admin"
+                    placeholder="admin@example.com"
                     className="w-full px-3.5 py-2 rounded-xl bg-space-950 border border-slate-800 focus:border-purple-500 text-xs text-white focus:outline-none"
                   />
                 </div>
