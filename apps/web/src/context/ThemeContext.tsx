@@ -7,67 +7,125 @@ export interface ThemeConfig {
   mode: 'dark' | 'light';
   tagline: string;
   accentColor: string;
+  secondaryColor: string;
+  cursorColor: string;
+  cursorRing: string;
+  canvasOrbs: {
+    orb1: string;
+    orb2: string;
+    orb3: string;
+  };
 }
 
 export const THEMES: Record<string, ThemeConfig> = {
+  'marine-drive-twilight': {
+    id: 'marine-drive-twilight',
+    name: 'Marine Drive Twilight (Photo Match)',
+    mode: 'dark',
+    tagline: 'Matched to portrait: warm sunbreak amber, denim slate & Arabian Sea blue',
+    accentColor: '#E2B17A',
+    secondaryColor: '#5B89B8',
+    cursorColor: '#E2B17A',
+    cursorRing: '#5B89B8',
+    canvasOrbs: {
+      orb1: '#E2B17A',
+      orb2: '#4A7298',
+      orb3: '#8FA5BE',
+    },
+  },
+  'coastal-daylight': {
+    id: 'coastal-daylight',
+    name: 'Coastal Daylight (Photo Match)',
+    mode: 'light',
+    tagline: 'Warm sunlit ivory sky, denim blue ink & amber horizon accents',
+    accentColor: '#284B73',
+    secondaryColor: '#B56B27',
+    cursorColor: '#284B73',
+    cursorRing: '#B56B27',
+    canvasOrbs: {
+      orb1: '#C88D55',
+      orb2: '#4A7298',
+      orb3: '#8FA5BE',
+    },
+  },
   'linear-dark': {
     id: 'linear-dark',
     name: 'Linear Slate Dark',
     mode: 'dark',
-    tagline: 'Precision charcoal surfaces with indigo accent',
+    tagline: 'Precision charcoal surfaces with indigo & sky accents',
     accentColor: '#8792FF',
+    secondaryColor: '#38BDF8',
+    cursorColor: '#8792FF',
+    cursorRing: '#38BDF8',
+    canvasOrbs: {
+      orb1: '#8792FF',
+      orb2: '#38BDF8',
+      orb3: '#6366F1',
+    },
   },
   'editorial-light': {
     id: 'editorial-light',
     name: 'Editorial Paper Light',
     mode: 'light',
-    tagline: 'Clean gallery white surfaces with cobalt accent',
+    tagline: 'Clean gallery white surfaces with crisp cobalt accent',
     accentColor: '#5B6CFF',
+    secondaryColor: '#0EA5E9',
+    cursorColor: '#5B6CFF',
+    cursorRing: '#0EA5E9',
+    canvasOrbs: {
+      orb1: '#5B6CFF',
+      orb2: '#0EA5E9',
+      orb3: '#6366F1',
+    },
   },
-  'coastal-slate': {
-    id: 'coastal-slate',
-    name: 'Coastal Slate Dark',
+  'emerald-precision': {
+    id: 'emerald-precision',
+    name: 'Emerald Horizon',
     mode: 'dark',
-    tagline: 'Refined dark slate with warm sand highlight',
-    accentColor: '#D4A373',
+    tagline: 'Deep obsidian with luminous jade & cyan accents',
+    accentColor: '#34D399',
+    secondaryColor: '#22D3EE',
+    cursorColor: '#34D399',
+    cursorRing: '#22D3EE',
+    canvasOrbs: {
+      orb1: '#34D399',
+      orb2: '#22D3EE',
+      orb3: '#10B981',
+    },
   },
   'vercel-mono': {
     id: 'vercel-mono',
     name: 'Vercel Monochrome',
     mode: 'dark',
-    tagline: 'High-contrast crisp monochrome engineering',
+    tagline: 'High-contrast pure monochrome engineering palette',
     accentColor: '#FAFAFA',
-  },
-  'emerald-precision': {
-    id: 'emerald-precision',
-    name: 'Emerald Precision',
-    mode: 'dark',
-    tagline: 'Deep obsidian with restrained emerald highlight',
-    accentColor: '#34D399',
-  },
-  'swiss-light': {
-    id: 'swiss-light',
-    name: 'Swiss Neutral Light',
-    mode: 'light',
-    tagline: 'Minimalist Swiss typographic contrast',
-    accentColor: '#18181B',
+    secondaryColor: '#A1A1AA',
+    cursorColor: '#FAFAFA',
+    cursorRing: '#A1A1AA',
+    canvasOrbs: {
+      orb1: '#E4E4E7',
+      orb2: '#71717A',
+      orb3: '#A1A1AA',
+    },
   },
 };
 
 const LEGACY_THEME_MAP: Record<string, string> = {
-  'sapphire-glow': 'linear-dark',
-  'mumbai-twilight': 'coastal-slate',
+  'sapphire-glow': 'marine-drive-twilight',
+  'mumbai-twilight': 'marine-drive-twilight',
+  'coastal-slate': 'marine-drive-twilight',
   'cyber-dark': 'linear-dark',
   'vibrant-aurora': 'emerald-precision',
-  'sunset-blaze': 'coastal-slate',
+  'sunset-blaze': 'marine-drive-twilight',
   'emerald-matrix': 'emerald-precision',
+  'swiss-light': 'coastal-daylight',
   'dark': 'linear-dark',
 };
 
 function normalizeThemeId(rawId: string): string {
   if (THEMES[rawId]) return rawId;
   if (LEGACY_THEME_MAP[rawId]) return LEGACY_THEME_MAP[rawId];
-  return 'linear-dark';
+  return 'marine-drive-twilight';
 }
 
 interface ThemeContextType {
@@ -92,7 +150,7 @@ const getInitialTheme = (): string => {
     const cached = localStorage.getItem('amit_site_theme');
     if (cached) return normalizeThemeId(cached);
   } catch {}
-  return 'linear-dark';
+  return 'marine-drive-twilight';
 };
 
 const getInitialColorMode = (themeId: string): 'dark' | 'light' => {
@@ -112,7 +170,7 @@ const getInitialFont = (key: string, fallback: string, legacyKey?: string): stri
 };
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: THEMES['linear-dark'],
+  theme: THEMES['marine-drive-twilight'],
   colorMode: 'dark',
   toggleColorMode: () => {},
   setThemeById: () => {},
@@ -193,8 +251,8 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
           localStorage.setItem('amit_cached_settings', JSON.stringify(data.website));
         } catch {}
 
-        const rawTheme = data.website.theme || 'linear-dark';
-        let targetTheme = 'linear-dark';
+        const rawTheme = data.website.theme || 'marine-drive-twilight';
+        let targetTheme = 'marine-drive-twilight';
         let targetHeadingFont = 'plus-jakarta-sans';
         let targetBodyFont = 'inter';
         let targetShowcaseFont = 'outfit';
@@ -202,7 +260,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
         if (rawTheme.includes('::')) {
           const parts = rawTheme.split('::');
-          targetTheme = normalizeThemeId(parts[0] || 'linear-dark');
+          targetTheme = normalizeThemeId(parts[0] || 'marine-drive-twilight');
           for (let i = 1; i < parts.length; i++) {
             const p = parts[i];
             if (p.startsWith('h:')) {
@@ -212,8 +270,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
             } else if (p.startsWith('s:')) {
               targetShowcaseFont = p.replace('s:', '');
             } else if (p.startsWith('a:')) {
-              const af = p.replace('a:', '');
-              targetAccentFont = af === 'space-grotesk' ? 'space-grotesk' : af;
+              targetAccentFont = p.replace('a:', '');
             } else if (p.startsWith('font:')) {
               targetHeadingFont = p.replace('font:', '');
               targetShowcaseFont = targetHeadingFont;
@@ -244,7 +301,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         setAccentFont(targetAccentFont);
       }
     } catch {
-      // Preserve synchronous initial values on offline fallback
+      // Preserve synchronous initial values
     }
   };
 
@@ -261,7 +318,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   return (
     <ThemeContext.Provider
       value={{
-        theme: THEMES[themeId] || THEMES['linear-dark'],
+        theme: THEMES[themeId] || THEMES['marine-drive-twilight'],
         colorMode,
         toggleColorMode,
         setThemeById,

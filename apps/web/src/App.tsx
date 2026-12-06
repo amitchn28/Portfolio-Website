@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
+import { CustomCursor } from './components/CustomCursor';
+import { AmbientHorizon } from './components/AmbientHorizon';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
@@ -10,6 +12,9 @@ import { Profiles } from './components/Profiles';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
+import { CommandPalette } from './components/CommandPalette';
+import { InteractiveTerminal } from './components/InteractiveTerminal';
+import { ProjectModal } from './components/ProjectModal';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import {
   portfolioApi,
@@ -33,7 +38,26 @@ const PortfolioInner: React.FC = () => {
   const [skills, setSkills] = useState<any[]>(FALLBACK_SKILLS);
   const [projects, setProjects] = useState<any[]>(FALLBACK_PROJECTS);
   const [socials, setSocials] = useState<any[]>(FALLBACK_SOCIALS);
+
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [terminalOpen, setTerminalOpen] = useState(false);
+  const [flagshipModalProject, setFlagshipModalProject] = useState<any | null>(null);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
+
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     portfolioApi.recordEvent('PAGE_VIEW', '/');
@@ -89,10 +113,25 @@ const PortfolioInner: React.FC = () => {
   }, []);
 
   const isMaintenance = Boolean(siteSettings?.isMaintenance);
+  const flagshipProject =
+    projects.find((p) => p.isFlagship || p.slug?.includes('quantum') || p.id === 'p1') ||
+    projects[0];
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] selection:bg-[var(--color-accent)] selection:text-[var(--color-accent-ink)]">
-      {/* Skip link for keyboard accessibility */}
+    <div className="relative min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] selection:bg-[var(--color-accent)] selection:text-[var(--color-accent-ink)]">
+      {/* Precision Tactical HUD Custom Cursor */}
+      <CustomCursor />
+
+      {/* Cursor-Reactive Atmospheric Horizon Waves & Ambient Particles */}
+      <AmbientHorizon />
+
+      {/* Top Scroll Progress Bar */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 h-[2px] bg-[var(--color-accent)] origin-left z-[65] pointer-events-none"
+      />
+
+      {/* Skip Link */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-[var(--radius-sm)] focus:bg-[var(--color-accent)] focus:text-[var(--color-accent-ink)] focus:text-sm focus:font-medium"
@@ -100,7 +139,7 @@ const PortfolioInner: React.FC = () => {
         Skip to main content
       </a>
 
-      {/* Maintenance Mode Notice Banner (Pinned top, zero overlap with Navbar) */}
+      {/* Maintenance Notice Banner */}
       {isMaintenance && (
         <div
           role="status"
@@ -110,12 +149,20 @@ const PortfolioInner: React.FC = () => {
         </div>
       )}
 
-      {/* Clean Sticky Navigation */}
-      <Navbar />
+      {/* Navigation */}
+      <Navbar
+        onOpenCommandPalette={() => setCmdOpen(true)}
+        onOpenTerminal={() => setTerminalOpen(true)}
+      />
 
       {/* Main Content */}
-      <main id="main-content" className={isMaintenance ? 'pt-9' : ''}>
-        <Hero profileData={profile} onOpenResume={() => setResumeOpen(true)} socialsList={socials} />
+      <main id="main-content" className={`relative z-10 ${isMaintenance ? 'pt-9' : ''}`}>
+        <Hero
+          profileData={profile}
+          onOpenResume={() => setResumeOpen(true)}
+          onOpenTerminal={() => setTerminalOpen(true)}
+          socialsList={socials}
+        />
         <Projects projectsList={projects} />
         <About profileData={profile} />
         <Skills skillsList={skills} />
@@ -126,10 +173,35 @@ const PortfolioInner: React.FC = () => {
 
       <Footer profileData={profile} socialsList={socials} />
 
+      {/* Interactive Modals & Command Tools */}
       <ResumeModal
         isOpen={resumeOpen}
         onClose={() => setResumeOpen(false)}
         resumeUrl={profile?.resumeUrl}
+      />
+
+      <CommandPalette
+        isOpen={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onOpenTerminal={() => setTerminalOpen(true)}
+        onOpenResume={() => setResumeOpen(true)}
+        onOpenFlagship={
+          flagshipProject ? () => setFlagshipModalProject(flagshipProject) : undefined
+        }
+      />
+
+      <InteractiveTerminal
+        isOpen={terminalOpen}
+        onClose={() => setTerminalOpen(false)}
+        profileData={profile}
+        projectsList={projects}
+        skillsList={skills}
+        educationList={education}
+      />
+
+      <ProjectModal
+        project={flagshipModalProject}
+        onClose={() => setFlagshipModalProject(null)}
       />
     </div>
   );

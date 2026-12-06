@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Menu, X, Sun, Moon, Terminal, Command, ArrowUpRight } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
-interface NavItem {
-  id: string;
-  label: string;
+interface NavbarProps {
+  onOpenCommandPalette: () => void;
+  onOpenTerminal: () => void;
 }
 
-const NAV_ITEMS: NavItem[] = [
+const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'About' },
@@ -16,7 +17,10 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export const Navbar: React.FC = () => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenCommandPalette,
+  onOpenTerminal,
+}) => {
   const { colorMode, toggleColorMode, siteSettings } = useTheme();
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
@@ -59,7 +63,6 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll & handle Escape key when mobile drawer is open
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -79,10 +82,7 @@ export const Navbar: React.FC = () => {
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
     setActiveSection(id);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const brandName = siteSettings?.siteName || 'Amit Chauhan';
@@ -95,7 +95,7 @@ export const Navbar: React.FC = () => {
           isMaintenance ? 'top-9' : 'top-0'
         } ${
           isScrolled || mobileMenuOpen
-            ? 'bg-[var(--color-nav-bg)] backdrop-blur-md border-b border-[var(--color-border)]'
+            ? 'bg-[var(--color-nav-bg)] backdrop-blur-lg border-b border-[var(--color-border)]'
             : 'bg-transparent border-b border-transparent'
         }`}
       >
@@ -107,9 +107,9 @@ export const Navbar: React.FC = () => {
               e.preventDefault();
               scrollToSection('home');
             }}
-            className="inline-flex items-center gap-2.5 text-[var(--color-text)] hover:opacity-80 transition-opacity shrink-0"
+            className="inline-flex items-center gap-2.5 text-[var(--color-text)] hover:opacity-85 transition-opacity shrink-0"
           >
-            <span className="w-7 h-7 rounded-lg bg-[var(--color-surface-muted)] border border-[var(--color-border)] flex items-center justify-center font-heading text-xs font-bold tracking-tight text-[var(--color-text)]">
+            <span className="w-7 h-7 rounded-lg bg-[var(--color-accent-subtle)] border border-[var(--color-border)] flex items-center justify-center font-heading text-xs font-bold text-[var(--color-accent)]">
               AC
             </span>
             <span className="font-heading text-sm sm:text-[15px] font-semibold tracking-tight">
@@ -117,8 +117,11 @@ export const Navbar: React.FC = () => {
             </span>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1">
+          {/* Center Animated Pill Navigation */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden md:flex items-center gap-1 p-1 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] backdrop-blur-md"
+          >
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -126,26 +129,57 @@ export const Navbar: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => scrollToSection(item.id)}
-                  className={`px-3.5 py-1.5 rounded-[var(--radius-sm)] text-[13px] font-medium transition-colors duration-150 ${
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-150 ${
                     isActive
-                      ? 'text-[var(--color-text)] bg-[var(--color-surface-muted)]'
-                      : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]/60'
+                      ? 'text-[var(--color-text)]'
+                      : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
                   }`}
                 >
-                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavPill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[var(--color-surface-muted)] border border-[var(--color-border)] -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          {/* Right Controls */}
-          <div className="flex items-center gap-2.5">
+          {/* Right Action Controls */}
+          <div className="flex items-center gap-2">
+            {/* Command Palette Shortcut Button */}
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              title="Open Command Palette (Ctrl+K)"
+              aria-label="Open Command Palette"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-muted)] text-[11px] font-tech text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
+            >
+              <Command className="w-3 h-3" />
+              <span>K</span>
+            </button>
+
+            {/* Interactive Terminal Button */}
+            <button
+              type="button"
+              onClick={onOpenTerminal}
+              title="Launch Interactive Terminal"
+              aria-label="Open Interactive Terminal"
+              className="w-9 h-9 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-muted)] text-[var(--color-text-muted)] hover:text-[var(--color-accent)] flex items-center justify-center transition-colors"
+            >
+              <Terminal className="w-4 h-4" />
+            </button>
+
+            {/* Light / Dark Toggle */}
             <button
               type="button"
               onClick={toggleColorMode}
               aria-label={colorMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              title={colorMode === 'dark' ? 'Light theme' : 'Dark theme'}
-              className="w-9 h-9 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-muted)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] flex items-center justify-center transition-colors duration-150"
+              title={colorMode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="w-9 h-9 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-muted)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] flex items-center justify-center transition-colors"
             >
               {colorMode === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -153,20 +187,20 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => scrollToSection('contact')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-ink)] text-[13px] font-medium transition-colors duration-150"
+              className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-ink)] text-xs font-semibold transition-colors"
             >
-              <span>Get in Touch</span>
+              <span>Let&apos;s Talk</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Hamburger */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden w-9 h-9 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] flex items-center justify-center transition-colors"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              className="md:hidden w-9 h-9 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] flex items-center justify-center"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -174,7 +208,7 @@ export const Navbar: React.FC = () => {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
@@ -204,14 +238,28 @@ export const Navbar: React.FC = () => {
               );
             })}
 
-            <div className="pt-4 mt-4 border-t border-[var(--color-border)]">
+            <div className="grid grid-cols-2 gap-2 pt-4 mt-4 border-t border-[var(--color-border)]">
               <button
                 type="button"
-                onClick={() => scrollToSection('contact')}
-                className="w-full py-3 px-4 rounded-[var(--radius-sm)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-ink)] text-sm font-medium flex items-center justify-center gap-2 transition-colors"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenTerminal();
+                }}
+                className="py-2.5 px-3 rounded-[var(--radius-sm)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text)] flex items-center justify-center gap-1.5"
               >
-                <span>Contact Me</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <Terminal className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                <span>Terminal</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenCommandPalette();
+                }}
+                className="py-2.5 px-3 rounded-[var(--radius-sm)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text)] flex items-center justify-center gap-1.5"
+              >
+                <Command className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                <span>Search (⌘K)</span>
               </button>
             </div>
           </div>

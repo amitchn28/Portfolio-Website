@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GraduationCap, Code2, Cpu, Building } from 'lucide-react';
+import { SpotlightCard } from './SpotlightCard';
 
 interface AboutProps {
   profileData?: any;
@@ -73,7 +74,7 @@ export const About: React.FC<AboutProps> = ({ profileData }) => {
     if (rolesList.length <= 1) return;
     const interval = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % rolesList.length);
-    }, 2800);
+    }, 2600);
     return () => clearInterval(interval);
   }, [rolesList.length]);
 
@@ -91,7 +92,6 @@ export const About: React.FC<AboutProps> = ({ profileData }) => {
       id="about"
       className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 max-w-[1240px] mx-auto border-t border-[var(--color-border)] scroll-mt-20"
     >
-      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -100,122 +100,123 @@ export const About: React.FC<AboutProps> = ({ profileData }) => {
         className="max-w-2xl space-y-3 mb-12"
       >
         <p className="font-tech text-xs font-medium uppercase tracking-widest text-[var(--color-accent)]">
-          About Me
+          About // Profile
         </p>
         <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.025em] leading-[1.12] text-[var(--color-text)]">
-          Engineering Mindset &amp; Focus
+          Behind the Engineering
         </h2>
       </motion.div>
 
-      <div className="surface-card rounded-[var(--radius-lg)] p-6 sm:p-10 space-y-10">
-        {/* Two-column Narrative + 4 Highlights */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Narrative */}
-          <div className="lg:col-span-7 space-y-5 text-sm sm:text-base text-[var(--color-text-muted)] leading-[1.7] max-w-prose">
-            <p className="text-[var(--color-text)]">
-              {bio ||
-                `I am someone who thrives on learning, problem-solving, and continuous growth. My personality blends curiosity, adaptability, and persistence, which helps me approach challenges with optimism and clarity. I value collaboration and clear communication, and I am equally comfortable taking initiative and working independently.`}
-            </p>
+      <SpotlightCard className="rounded-[var(--radius-lg)] p-6 sm:p-10">
+        <div className="space-y-10">
+          {/* Top Narrative & Highlight Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-7 space-y-5 text-sm sm:text-base text-[var(--color-text-muted)] leading-[1.7] max-w-prose">
+              <p className="text-[var(--color-text)]">
+                {bio ||
+                  `I am someone who thrives on learning, problem-solving, and continuous growth. My personality blends curiosity, adaptability, and persistence, which helps me approach challenges with optimism and clarity. I value collaboration and clear communication, and I am equally comfortable taking initiative and working independently.`}
+              </p>
 
-            <p>
-              Currently pursuing my{' '}
-              <strong className="font-semibold text-[var(--color-text)]">
-                {highlights.degree} at {highlights.college}
-              </strong>
-              , my core engineering focus spans{' '}
-              <strong className="font-semibold text-[var(--color-text)]">
-                {highlights.majorDomain}
-              </strong>
-              , backend microservices, distributed web systems, and applied machine learning research in{' '}
-              <strong className="font-semibold text-[var(--color-text)]">
-                {highlights.specialization}
-              </strong>
-              .
-            </p>
+              <p>
+                Currently pursuing my{' '}
+                <strong className="font-semibold text-[var(--color-text)]">
+                  {highlights.degree} at {highlights.college}
+                </strong>
+                , my core engineering focus spans{' '}
+                <strong className="font-semibold text-[var(--color-accent)]">
+                  {highlights.majorDomain}
+                </strong>
+                , backend microservices, distributed web systems, and applied machine learning research in{' '}
+                <strong className="font-semibold text-[var(--color-text)]">
+                  {highlights.specialization}
+                </strong>
+                .
+              </p>
 
-            <blockquote className="text-xs sm:text-sm italic border-l-2 border-[var(--color-accent)] pl-4 py-1 text-[var(--color-text-muted)]">
-              &ldquo;At my core, I am driven by a desire to make an impact, stay open to new perspectives, and keep evolving both personally and professionally.&rdquo;
-            </blockquote>
-          </div>
-
-          {/* 4 Editable Highlight Metrics */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
-            {highlightItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className="p-4 rounded-[var(--radius-md)] bg-[var(--color-surface-muted)] border border-[var(--color-border)] flex items-center gap-3.5"
-                >
-                  <div className="w-9 h-9 rounded-[var(--radius-sm)] bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)] shrink-0">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-tech text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-                      {item.label}
-                    </div>
-                    <div className="text-sm font-semibold text-[var(--color-text)] truncate">
-                      {item.value}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Refined Editorial Role Signature Strip (Preserving Dynamic Showcase + Handwriting/Display Admin Font) */}
-        <div className="pt-8 border-t border-[var(--color-border)] text-center space-y-3">
-          <p className="font-tech text-xs uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
-            The Portfolio Website of The
-          </p>
-
-          <div className="h-16 sm:h-20 md:h-24 flex items-center justify-center overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={safeIndex}
-                initial={{ y: 12, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -12, opacity: 0 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <h3 className="font-showcase text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[var(--color-text)] select-none">
-                  {rolesList[safeIndex]}
-                </h3>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div className="flex items-center justify-center gap-2.5 text-sm">
-            <span className="font-heading font-semibold text-[var(--color-text)]">
-              {profileData?.name || 'Amit Chauhan'}
-            </span>
-            <span className="text-[var(--color-border)]">/</span>
-            <span className="font-tech text-xs uppercase tracking-wider text-[var(--color-accent)] font-medium">
-              {disciplineText}
-            </span>
-          </div>
-
-          {rolesList.length > 1 && (
-            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-2">
-              {rolesList.map((role, idx) => (
-                <button
-                  key={`${role}-${idx}`}
-                  type="button"
-                  onClick={() => setRoleIndex(idx)}
-                  className={`px-2.5 py-1 rounded-md font-tech text-[11px] uppercase tracking-wider transition-colors duration-150 ${
-                    idx === safeIndex
-                      ? 'bg-[var(--color-accent-subtle)] text-[var(--color-accent)] font-medium'
-                      : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
-                  }`}
-                >
-                  {role}
-                </button>
-              ))}
+              <blockquote className="text-xs sm:text-sm italic border-l-2 border-[var(--color-accent)] pl-4 py-1 text-[var(--color-text-muted)]">
+                &ldquo;At my core, I am driven by a desire to make an impact, stay open to new perspectives, and keep evolving both personally and professionally.&rdquo;
+              </blockquote>
             </div>
-          )}
+
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+              {highlightItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    className="p-4 rounded-[var(--radius-md)] bg-[var(--color-surface-muted)] border border-[var(--color-border)] flex items-center gap-3.5 hover:border-[var(--color-accent)] transition-colors"
+                  >
+                    <div className="w-9 h-9 rounded-[var(--radius-sm)] bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)] shrink-0">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-tech text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
+                        {item.label}
+                      </div>
+                      <div className="text-sm font-semibold text-[var(--color-text)] truncate">
+                        {item.value}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Signature Rotating Showcase (Admin-Controlled Only — Clean Non-Text Progress Dots) */}
+          <div className="pt-10 border-t border-[var(--color-border)] text-center space-y-3">
+            <div className="inline-flex items-center gap-2">
+              <span className="font-tech text-xs text-[var(--color-accent)]" aria-hidden="true">✦</span>
+              <span className="font-tech text-xs sm:text-sm uppercase tracking-[0.2em] text-[var(--color-text-muted)]">
+                The Portfolio Website of The
+              </span>
+              <span className="font-tech text-xs text-[var(--color-accent)]" aria-hidden="true">✦</span>
+            </div>
+
+            <div className="h-20 sm:h-24 md:h-28 flex items-center justify-center overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={safeIndex}
+                  initial={{ y: 18, opacity: 0, filter: 'blur(4px)' }}
+                  animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+                  exit={{ y: -18, opacity: 0, filter: 'blur(4px)' }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <h3 className="font-showcase text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-[var(--color-accent)] select-none">
+                    {rolesList[safeIndex]}
+                  </h3>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="flex items-center justify-center gap-2.5 text-sm sm:text-base">
+              <span className="font-heading font-bold text-[var(--color-text)]">
+                {profileData?.name || 'Amit Chauhan'}
+              </span>
+              <span className="text-[var(--color-border)]">|</span>
+              <span className="font-tech text-xs sm:text-sm uppercase tracking-wider text-[var(--color-accent-secondary)] font-semibold">
+                {disciplineText}
+              </span>
+            </div>
+
+            {/* Subtle Progress Dots Only (Not clickable role pills) */}
+            {rolesList.length > 1 && (
+              <div className="flex items-center justify-center gap-2 pt-3" aria-hidden="true">
+                {rolesList.map((_, idx) => (
+                  <span
+                    key={idx}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      idx === safeIndex
+                        ? 'w-7 bg-[var(--color-accent)]'
+                        : 'w-2 bg-[var(--color-border)]'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      </SpotlightCard>
     </section>
   );
 };

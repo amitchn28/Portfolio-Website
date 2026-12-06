@@ -73,13 +73,13 @@
     <script>
       (function() {
         try {
-          var t = localStorage.getItem('amit_site_theme') || 'linear-dark';
-          var lightThemes = ['editorial-light', 'swiss-light'];
+          var t = localStorage.getItem('amit_site_theme') || 'marine-drive-twilight';
+          var lightThemes = ['coastal-daylight', 'editorial-light', 'swiss-light'];
           var storedMode = localStorage.getItem('amit_color_mode');
           var mode = storedMode || (lightThemes.indexOf(t) !== -1 ? 'light' : 'dark');
           var hf = localStorage.getItem('amit_heading_font') || localStorage.getItem('amit_font_choice') || 'plus-jakarta-sans';
           var bf = localStorage.getItem('amit_body_font') || 'inter';
-          var sf = localStorage.getItem('amit_showcase_font') || hf || 'outfit';
+          var sf = localStorage.getItem('amit_showcase_font') || 'outfit';
           var af = localStorage.getItem('amit_accent_font') || 'geist-mono';
 
           var root = document.documentElement;

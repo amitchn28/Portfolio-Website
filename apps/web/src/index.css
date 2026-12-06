@@ -3,23 +3,26 @@
 @tailwind utilities;
 
 /* ========================================================================= */
-/* Design Tokens (UI_DESIGN_SYSTEM.md)                                       */
+/* Adaptive Design Tokens (Matched to Portrait Photo + Linear/Editorial UI)  */
 /* ========================================================================= */
 
 :root {
-  --color-bg: #F7F8FA;
+  --color-bg: #F6F3EE;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #EEF1F4;
-  --color-text: #17191D;
-  --color-text-muted: #626A75;
-  --color-border: #E2E6EB;
-  --color-accent: #5B6CFF;
-  --color-accent-hover: #4657E8;
+  --color-surface-muted: #ECE8E0;
+  --color-text: #161B22;
+  --color-text-muted: #5A6575;
+  --color-border: #DDD7CC;
+  --color-accent: #284B73;
+  --color-accent-secondary: #B56B27;
+  --color-accent-hover: #1E3B5C;
   --color-accent-ink: #FFFFFF;
-  --color-accent-subtle: rgba(91, 108, 255, 0.10);
+  --color-accent-subtle: rgba(40, 75, 115, 0.10);
+  --color-spot: rgba(40, 75, 115, 0.08);
+  --color-spot-border: rgba(40, 75, 115, 0.35);
   --color-success: #16865B;
   --color-warning: #A96812;
-  --color-nav-bg: rgba(247, 248, 250, 0.85);
+  --color-nav-bg: rgba(246, 243, 238, 0.82);
 
   --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -34,27 +37,30 @@
   color-scheme: light;
 }
 
-/* Dark Default: Precision Linear Dark */
+/* Dark Default: Marine Drive Twilight (Matched 1:1 to Amit's Portrait) */
 html[data-color-mode="dark"],
 html.dark {
-  --color-bg: #0B0D10;
-  --color-surface: #13171D;
-  --color-surface-muted: #1A2028;
-  --color-text: #F3F5F7;
-  --color-text-muted: #A1AAB5;
-  --color-border: #29313B;
-  --color-accent: #8792FF;
-  --color-accent-hover: #727FF5;
-  --color-accent-ink: #0B0D10;
-  --color-accent-subtle: rgba(135, 146, 255, 0.12);
+  --color-bg: #080C12;
+  --color-surface: rgba(14, 21, 32, 0.82);
+  --color-surface-muted: rgba(22, 32, 47, 0.85);
+  --color-text: #F4F1EA;
+  --color-text-muted: #9BA7B8;
+  --color-border: #233044;
+  --color-accent: #E2B17A;
+  --color-accent-secondary: #5B89B8;
+  --color-accent-hover: #D49D5E;
+  --color-accent-ink: #080C12;
+  --color-accent-subtle: rgba(226, 177, 122, 0.13);
+  --color-spot: rgba(226, 177, 122, 0.11);
+  --color-spot-border: rgba(226, 177, 122, 0.42);
   --color-success: #34D399;
   --color-warning: #FBBF24;
-  --color-nav-bg: rgba(11, 13, 16, 0.84);
+  --color-nav-bg: rgba(8, 12, 18, 0.78);
 
   color-scheme: dark;
 }
 
-/* Specific Accent Presets (only override accent when matching mode, or full palette) */
+/* Editorial Light Override */
 html[data-theme="editorial-light"][data-color-mode="light"] {
   --color-bg: #F7F8FA;
   --color-surface: #FFFFFF;
@@ -63,74 +69,69 @@ html[data-theme="editorial-light"][data-color-mode="light"] {
   --color-text-muted: #626A75;
   --color-border: #E2E6EB;
   --color-accent: #5B6CFF;
+  --color-accent-secondary: #0EA5E9;
   --color-accent-hover: #4657E8;
   --color-accent-ink: #FFFFFF;
   --color-accent-subtle: rgba(91, 108, 255, 0.10);
+  --color-spot: rgba(91, 108, 255, 0.08);
+  --color-spot-border: rgba(91, 108, 255, 0.35);
+  --color-nav-bg: rgba(247, 248, 250, 0.85);
 }
 
-html[data-theme="swiss-light"][data-color-mode="light"] {
-  --color-bg: #F8F9FA;
-  --color-surface: #FFFFFF;
-  --color-surface-muted: #ECEFF2;
-  --color-text: #111315;
-  --color-text-muted: #5E6670;
-  --color-border: #DFE3E8;
-  --color-accent: #18181B;
-  --color-accent-hover: #27272A;
-  --color-accent-ink: #FFFFFF;
-  --color-accent-subtle: rgba(24, 24, 27, 0.08);
-}
-
-html[data-theme="coastal-slate"][data-color-mode="dark"],
-html[data-theme="mumbai-twilight"][data-color-mode="dark"] {
-  --color-accent: #D4A373;
-  --color-accent-hover: #C28E5C;
+/* Linear Slate Dark */
+html[data-theme="linear-dark"][data-color-mode="dark"] {
+  --color-bg: #0B0D10;
+  --color-surface: rgba(19, 23, 29, 0.85);
+  --color-surface-muted: rgba(26, 32, 40, 0.85);
+  --color-text: #F3F5F7;
+  --color-text-muted: #A1AAB5;
+  --color-border: #29313B;
+  --color-accent: #8792FF;
+  --color-accent-secondary: #38BDF8;
+  --color-accent-hover: #727FF5;
   --color-accent-ink: #0B0D10;
-  --color-accent-subtle: rgba(212, 163, 115, 0.12);
+  --color-accent-subtle: rgba(135, 146, 255, 0.13);
+  --color-spot: rgba(135, 146, 255, 0.11);
+  --color-spot-border: rgba(135, 146, 255, 0.42);
+  --color-nav-bg: rgba(11, 13, 16, 0.8);
 }
 
-html[data-theme="coastal-slate"][data-color-mode="light"],
-html[data-theme="mumbai-twilight"][data-color-mode="light"] {
-  --color-accent: #9A5B25;
-  --color-accent-hover: #7D481B;
-  --color-accent-ink: #FFFFFF;
-  --color-accent-subtle: rgba(154, 91, 37, 0.10);
+/* Emerald Horizon Dark */
+html[data-theme="emerald-precision"][data-color-mode="dark"] {
+  --color-bg: #080D0B;
+  --color-surface: rgba(16, 24, 21, 0.85);
+  --color-surface-muted: rgba(23, 34, 30, 0.85);
+  --color-border: #24352E;
+  --color-accent: #34D399;
+  --color-accent-secondary: #22D3EE;
+  --color-accent-hover: #10B981;
+  --color-accent-ink: #080D0B;
+  --color-accent-subtle: rgba(52, 211, 153, 0.13);
+  --color-spot: rgba(52, 211, 153, 0.11);
+  --color-spot-border: rgba(52, 211, 153, 0.42);
+  --color-nav-bg: rgba(8, 13, 11, 0.8);
 }
 
+/* Vercel Monochrome Dark */
 html[data-theme="vercel-mono"][data-color-mode="dark"] {
   --color-bg: #09090B;
-  --color-surface: #111114;
-  --color-surface-muted: #18181C;
+  --color-surface: rgba(17, 17, 20, 0.85);
+  --color-surface-muted: rgba(24, 24, 28, 0.85);
   --color-border: #27272A;
   --color-accent: #FAFAFA;
+  --color-accent-secondary: #A1A1AA;
   --color-accent-hover: #E4E4E7;
   --color-accent-ink: #09090B;
-  --color-accent-subtle: rgba(250, 250, 250, 0.10);
-}
-
-html[data-theme="emerald-precision"][data-color-mode="dark"],
-html[data-theme="emerald-matrix"][data-color-mode="dark"],
-html[data-theme="vibrant-aurora"][data-color-mode="dark"] {
-  --color-accent: #34D399;
-  --color-accent-hover: #10B981;
-  --color-accent-ink: #090D0B;
-  --color-accent-subtle: rgba(52, 211, 153, 0.12);
-}
-
-html[data-theme="emerald-precision"][data-color-mode="light"],
-html[data-theme="emerald-matrix"][data-color-mode="light"],
-html[data-theme="vibrant-aurora"][data-color-mode="light"] {
-  --color-accent: #0F766E;
-  --color-accent-hover: #115E59;
-  --color-accent-ink: #FFFFFF;
-  --color-accent-subtle: rgba(15, 118, 110, 0.10);
+  --color-accent-subtle: rgba(250, 250, 250, 0.11);
+  --color-spot: rgba(250, 250, 250, 0.08);
+  --color-spot-border: rgba(250, 250, 250, 0.35);
+  --color-nav-bg: rgba(9, 9, 11, 0.82);
 }
 
 /* ========================================================================= */
 /* Typography Overrides (Controlled Live via Admin CMS)                      */
 /* ========================================================================= */
 
-/* 1. Heading & Display Font */
 html[data-heading-font="plus-jakarta-sans"] { --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif; }
 html[data-heading-font="inter"] { --font-heading: 'Inter', system-ui, sans-serif; }
 html[data-heading-font="geist"] { --font-heading: 'Geist', 'Inter', sans-serif; }
@@ -140,14 +141,12 @@ html[data-heading-font="space-grotesk"] { --font-heading: 'Space Grotesk', sans-
 html[data-heading-font="syne"] { --font-heading: 'Syne', sans-serif; }
 html[data-heading-font="jetbrains-mono"] { --font-heading: 'JetBrains Mono', monospace; }
 
-/* 2. Body & Reading Font */
 html[data-body-font="inter"] { --font-body: 'Inter', system-ui, sans-serif; }
 html[data-body-font="geist"] { --font-body: 'Geist', 'Inter', sans-serif; }
 html[data-body-font="plus-jakarta-sans"] { --font-body: 'Plus Jakarta Sans', 'Inter', sans-serif; }
 html[data-body-font="manrope"] { --font-body: 'Manrope', 'Inter', sans-serif; }
 html[data-body-font="outfit"] { --font-body: 'Outfit', 'Inter', sans-serif; }
 
-/* 3. Showcase & Handwriting Font (Developer/Programmer/Gamer/Coder Banner) */
 html[data-showcase-font="outfit"] { --font-showcase: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
 html[data-showcase-font="caveat"] { --font-showcase: 'Caveat', cursive; }
 html[data-showcase-font="kalam"] { --font-showcase: 'Kalam', cursive; }
@@ -157,7 +156,6 @@ html[data-showcase-font="space-grotesk"] { --font-showcase: 'Space Grotesk', san
 html[data-showcase-font="orbitron"] { --font-showcase: 'Orbitron', sans-serif; }
 html[data-showcase-font="silkscreen"] { --font-showcase: 'Silkscreen', monospace; }
 
-/* 4. Technical Labels, Badges & Pixelated Areas */
 html[data-accent-font="geist-mono"] { --font-accent: 'Geist Mono', 'JetBrains Mono', monospace; }
 html[data-accent-font="ibm-plex-mono"] { --font-accent: 'IBM Plex Mono', monospace; }
 html[data-accent-font="jetbrains-mono"] { --font-accent: 'JetBrains Mono', monospace; }
@@ -178,7 +176,7 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   overflow-x: hidden;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 .font-heading,
@@ -207,44 +205,70 @@ html[data-accent-font="vt323"] .pixel-text {
   font-size: 1.1em;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+/* Subtle dot/grid background texture */
+.bg-horizon-grid {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+  opacity: 0.22;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--color-bg);
+/* Marquee Animation */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 999px;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
-/* Accessible focus-visible indicator */
+/* Subtle Surface Cards */
+.surface-card {
+  background-color: var(--color-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--color-spot-border);
+}
+
+/* Accessible focus-visible */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
-/* Subtle surface utilities */
-.surface-card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
 }
 
-.surface-card-interactive:hover {
-  border-color: var(--color-text-muted);
-}
-
-/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

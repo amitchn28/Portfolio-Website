@@ -4,21 +4,37 @@ import { useToast } from '../context/ToastContext';
 import { Save, Loader2, ExternalLink, Check, Sun, Moon } from 'lucide-react';
 
 const LEGACY_THEME_MAP: Record<string, string> = {
-  'sapphire-glow': 'linear-dark',
-  'mumbai-twilight': 'coastal-slate',
+  'sapphire-glow': 'marine-drive-twilight',
+  'mumbai-twilight': 'marine-drive-twilight',
+  'coastal-slate': 'marine-drive-twilight',
   'cyber-dark': 'linear-dark',
   'vibrant-aurora': 'emerald-precision',
-  'sunset-blaze': 'coastal-slate',
+  'sunset-blaze': 'marine-drive-twilight',
   'emerald-matrix': 'emerald-precision',
+  'swiss-light': 'coastal-daylight',
   'dark': 'linear-dark',
 };
 
 const THEME_PRESETS = [
   {
+    id: 'marine-drive-twilight',
+    name: 'Marine Drive Twilight (Photo Match)',
+    mode: 'DARK',
+    desc: 'Matched 1:1 to your portrait: sunbreak amber, denim blue & Arabian Sea slate.',
+    swatches: ['#080C12', '#5B89B8', '#E2B17A'],
+  },
+  {
+    id: 'coastal-daylight',
+    name: 'Coastal Daylight (Photo Match)',
+    mode: 'LIGHT',
+    desc: 'Light edition from your portrait sky: sunlit ivory, ocean denim & warm amber.',
+    swatches: ['#F6F3EE', '#284B73', '#B56B27'],
+  },
+  {
     id: 'linear-dark',
     name: 'Linear Slate',
     mode: 'DARK',
-    desc: 'Precision obsidian surfaces with indigo accent.',
+    desc: 'Precision obsidian surfaces with indigo & sky accents.',
     swatches: ['#0B0D10', '#13171D', '#8792FF'],
   },
   {
@@ -29,11 +45,11 @@ const THEME_PRESETS = [
     swatches: ['#F7F8FA', '#FFFFFF', '#5B6CFF'],
   },
   {
-    id: 'coastal-slate',
-    name: 'Coastal Slate',
+    id: 'emerald-precision',
+    name: 'Emerald Horizon',
     mode: 'DARK',
-    desc: 'Muted dark slate paired with warm sand highlight.',
-    swatches: ['#0B0D10', '#191F28', '#D4A373'],
+    desc: 'Deep obsidian with luminous jade & cyan accents.',
+    swatches: ['#080D0B', '#17221E', '#34D399'],
   },
   {
     id: 'vercel-mono',
@@ -41,20 +57,6 @@ const THEME_PRESETS = [
     mode: 'DARK',
     desc: 'High-contrast pure neutral monochrome palette.',
     swatches: ['#09090B', '#18181C', '#FAFAFA'],
-  },
-  {
-    id: 'emerald-precision',
-    name: 'Emerald Precision',
-    mode: 'DARK',
-    desc: 'Deep charcoal with restrained emerald highlight.',
-    swatches: ['#0A0D0C', '#18201D', '#34D399'],
-  },
-  {
-    id: 'swiss-light',
-    name: 'Swiss Neutral',
-    mode: 'LIGHT',
-    desc: 'Minimalist daylight typography with ink contrast.',
-    swatches: ['#F8F9FA', '#FFFFFF', '#18181B'],
   },
 ];
 
@@ -113,7 +115,7 @@ export const AppearanceView: React.FC = () => {
     contactEmail: 'amitchn28@gmail.com',
     isMaintenance: false,
     allowMessages: true,
-    theme: 'linear-dark',
+    theme: 'marine-drive-twilight',
   });
 
   const loadSettings = async () => {
@@ -121,8 +123,8 @@ export const AppearanceView: React.FC = () => {
     try {
       const data = await adminApi.getAdminSettings();
       if (data?.website) {
-        const rawTheme = data.website.theme || 'linear-dark';
-        let activeTheme = 'linear-dark';
+        const rawTheme = data.website.theme || 'marine-drive-twilight';
+        let activeTheme = 'marine-drive-twilight';
         let activeHeading = 'plus-jakarta-sans';
         let activeBody = 'inter';
         let activeShowcase = 'outfit';
@@ -130,8 +132,8 @@ export const AppearanceView: React.FC = () => {
 
         if (rawTheme.includes('::')) {
           const parts = rawTheme.split('::');
-          const base = parts[0] || 'linear-dark';
-          activeTheme = LEGACY_THEME_MAP[base] || (THEME_PRESETS.some((p) => p.id === base) ? base : 'linear-dark');
+          const base = parts[0] || 'marine-drive-twilight';
+          activeTheme = LEGACY_THEME_MAP[base] || (THEME_PRESETS.some((p) => p.id === base) ? base : 'marine-drive-twilight');
 
           for (let i = 1; i < parts.length; i++) {
             const p = parts[i];
@@ -153,7 +155,7 @@ export const AppearanceView: React.FC = () => {
             }
           }
         } else {
-          activeTheme = LEGACY_THEME_MAP[rawTheme] || (THEME_PRESETS.some((p) => p.id === rawTheme) ? rawTheme : 'linear-dark');
+          activeTheme = LEGACY_THEME_MAP[rawTheme] || (THEME_PRESETS.some((p) => p.id === rawTheme) ? rawTheme : 'marine-drive-twilight');
         }
 
         setForm({
